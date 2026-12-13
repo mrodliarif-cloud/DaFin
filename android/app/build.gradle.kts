@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.util.Base64
 import java.util.Properties
 
 // Ikon launcher = logo Yayasan Darul Fiqhi Abadi (v1.5.1, perbaikan pindah
@@ -11,7 +12,7 @@ import java.util.Properties
 // pindah ke mrodliarif-cloud/DaFin (penyebab logo berubah di v1.5.0).
 val yayasanLogoB64 = rootProject.file("yayasan_logo.b64")
 if (yayasanLogoB64.exists()) {
-    val logoBytes = java.util.Base64.getDecoder()
+    val logoBytes = Base64.getDecoder()
         .decode(yayasanLogoB64.readText().replace(Regex("\\s"), ""))
     val resDir = file("src/main/res")
     for (density in listOf("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")) {
