@@ -508,7 +508,7 @@ class AppDb {
   /// audit_logs mencatat transaksi/master/pengguna/dsb. null bila belum ada.
   Future<DateTime?> latestChangeAt() async {
     final d = await db;
-    final r = await d.rawQuery('SELECT MAX(created_at) AS t FROM audit_logs');
+    final r = await d.rawQuery("SELECT MAX(created_at) AS t FROM audit_logs WHERE module NOT IN ('Profil','Pengaturan')");
     final v = r.first['t'] as String?;
     return v == null ? null : DateTime.tryParse(v);
   }

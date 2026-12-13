@@ -115,7 +115,7 @@ class _AppDrawer extends StatelessWidget {
               const SizedBox(width: 10),
               const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('DaFin', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                const Text('v1.7.0', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                const Text('v1.7.1', style: TextStyle(color: Colors.white70, fontSize: 11)),
               ])),
             ]),
             const SizedBox(height: 12),

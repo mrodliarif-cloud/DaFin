@@ -334,6 +334,8 @@ class SupabaseAuth {
   /// eksplisit. Disimpan di SharedPreferences (bukan rahasia — hanya id).
   static const _currentUserKey = 'yafi_sb_current_user_id';
 
+  static Future<void> setCurrentUserId(String userId) => _setCurrentUserId(userId);
+
   static Future<void> _setCurrentUserId(String userId) async {
     try {
       final prefs = await SharedPreferences.getInstance();

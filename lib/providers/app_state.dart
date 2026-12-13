@@ -171,10 +171,13 @@ class AppState extends ChangeNotifier {
     await prefs.remove(_kUsername);
     await prefs.remove(_kUserRole);
     await prefs.remove(_kUserUnit);
+    // v1.7.1: sesi Supabase Auth TIDAK dihapus saat logout lokal.
+    // Pengguna yang masuk lagi (PIN/sidik jari/kata sandi) langsung
+    // tersambung sinkronisasi tanpa login manual tambahan. Sesi hanya
+    // dipakai untuk sinkronisasi dan tetap terikat akun yang sama.
     if (userId != null) {
-      await SupabaseAuth().clearSession(userId);
+      await SupabaseAuth.setCurrentUserId(userId);
     }
-    await SupabaseAuth.clearCurrentUserId();
     _user = null;
     notifyListeners();
   }
