@@ -115,7 +115,7 @@ class _AppDrawer extends StatelessWidget {
               const SizedBox(width: 10),
               const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('DaFin', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                const Text('v1.7.1', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                const Text('v1.7.2', style: TextStyle(color: Colors.white70, fontSize: 11)),
               ])),
             ]),
             const SizedBox(height: 12),
@@ -526,10 +526,33 @@ class _SyncReminderBannerState extends State<_SyncReminderBanner> {
   late Future<bool> _pending;
   bool _syncing = false;
 
+  Timer? _recheck;
+
   @override
   void initState() {
     super.initState();
     _pending = SupabaseSync().hasPendingChanges();
+    // v1.7.2: auto-sync berjalan di latar saat aplikasi dibuka; periksa
+    // ulang berkala sebentar supaya banner hilang sendiri setelah
+    // sinkron awal berhasil, tidak tertinggal tampil.
+    var tries = 0;
+    _recheck = Timer.periodic(const Duration(seconds: 5), (t) async {
+      tries++;
+      if (!mounted || tries > 6) {
+        t.cancel();
+        return;
+      }
+      final pending = await SupabaseSync().hasPendingChanges();
+      if (!mounted) return;
+      setState(() => _pending = Future.value(pending));
+      if (!pending) t.cancel();
+    });
+  }
+
+  @override
+  void dispose() {
+    _recheck?.cancel();
+    super.dispose();
   }
 
   Future<void> _sync() async {

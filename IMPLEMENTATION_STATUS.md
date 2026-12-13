@@ -1603,3 +1603,9 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
 - Card Total Saldo navy-emas: persen vs tanggal sama bulan kemarin dari transaksi nyata (netral "—" bila saldo pembanding 0) + sparkline saldo 30 hari bila ada mutasi nyata. Grafik besar di Beranda dihapus; grafik lengkap tetap di Laporan.
 - Card Pemasukan & Pengeluaran bulan berjalan. Card Piutang & Utang dihapus dari Beranda (halaman Piutang/Utang tetap ada di menu).
 - Test: yafi_v170_home_test.dart (6 test logika persen/sparkline); test lama v1.3.5/v1.3.8 disesuaikan label baru. Lokal: 383/383 test hijau.
+
+## v1.7.1+37 (2026-12-13)
+- Bug banner sinkronisasi berulang + sesi Supabase hilang setelah logout diperbaiki. Penyebab: logout menghapus sesi Auth sehingga sinkron gagal dan banner tidak pernah bersih; perubahan lokal Profil/Pengaturan ikut memicu banner. Logout kini mempertahankan sesi Auth akun yang sama; banner mengecualikan modul lokal Profil/Pengaturan. Test regresi yafi_v171_sync_fix_test.dart. Commit 736f28f, Release v1.7.1 terbit 20:49 WIB, APK 65.790.260 byte. Belum teruji di HP user.
+
+## v1.7.2+38 (2026-12-13)
+- Bug banner sinkronisasi selalu tampil saat buka aplikasi diperbaiki tuntas. Penyebab persis: audit "Login berhasil" modul Autentikasi tercatat setiap masuk aplikasi dan ikut terhitung perubahan data oleh latestChangeAt (hanya mengecualikan Profil/Pengaturan), sehingga waktu perubahan selalu lebih baru dari sinkron terakhir. latestChangeAt kini daftar putih modul data tersinkron (Transaksi/Pengguna/Piutang/Utang/Anggaran/Master Data/Permintaan Perubahan). Banner juga memeriksa ulang berkala 5 detik (maks 30 detik) supaya hilang sendiri setelah auto-sync awal berhasil. Test regresi yafi_v172_sync_banner_test.dart.

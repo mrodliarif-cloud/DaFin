@@ -504,11 +504,16 @@ class AppDb {
     });
   }
 
-  /// Waktu perubahan data lokal terakhir (v1.6.1, banner sinkronisasi):
-  /// audit_logs mencatat transaksi/master/pengguna/dsb. null bila belum ada.
+  /// Waktu perubahan data lokal terakhir (v1.6.1, banner sinkronisasi).
+  /// v1.7.2: DAFTAR PUTIH modul data yang disinkronkan. Audit
+  /// 'Login berhasil' (modul Autentikasi) tercatat setiap masuk
+  /// aplikasi dan sebelumnya ikut terhitung perubahan, sehingga banner
+  /// muncul terus setiap buka aplikasi walau tidak ada pembaruan data.
+  /// Modul Sistem/Profil/Pengaturan/app_info juga bukan perubahan data
+  /// tersinkron. null bila belum ada perubahan data.
   Future<DateTime?> latestChangeAt() async {
     final d = await db;
-    final r = await d.rawQuery("SELECT MAX(created_at) AS t FROM audit_logs WHERE module NOT IN ('Profil','Pengaturan')");
+    final r = await d.rawQuery("SELECT MAX(created_at) AS t FROM audit_logs WHERE module IN ('Transaksi','Pengguna','Piutang','Utang','Anggaran','Master Data','Permintaan Perubahan')");
     final v = r.first['t'] as String?;
     return v == null ? null : DateTime.tryParse(v);
   }

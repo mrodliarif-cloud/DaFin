@@ -25,6 +25,6 @@ void main() {
 
   test('v1.7.1 perubahan lokal saja tidak memicu banner', () {
     final src = File('lib/data/database.dart').readAsStringSync();
-    expect(src.contains("module NOT IN ('Profil','Pengaturan')"), isTrue);
+    expect(src.contains("module IN ('Transaksi','Pengguna'"), isTrue);
   });
 }
