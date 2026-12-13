@@ -202,10 +202,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Total Saldo'), findsOneWidget);
+      expect(find.text('TOTAL SALDO YAYASAN'), findsOneWidget);
       expect(find.text('Saldo per Unit'), findsNothing);
 
-      await tester.tap(find.text('Total Saldo'));
+      await tester.tap(find.text('TOTAL SALDO YAYASAN'));
       await tester.pumpAndSettle();
       expect(find.text('HALAMAN UNIT'), findsOneWidget);
     });

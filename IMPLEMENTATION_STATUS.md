@@ -1609,3 +1609,19 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
 
 ## v1.7.2+38 (2026-12-13)
 - Bug banner sinkronisasi selalu tampil saat buka aplikasi diperbaiki tuntas. Penyebab persis: audit "Login berhasil" modul Autentikasi tercatat setiap masuk aplikasi dan ikut terhitung perubahan data oleh latestChangeAt (hanya mengecualikan Profil/Pengaturan), sehingga waktu perubahan selalu lebih baru dari sinkron terakhir. latestChangeAt kini daftar putih modul data tersinkron (Transaksi/Pengguna/Piutang/Utang/Anggaran/Master Data/Permintaan Perubahan). Banner juga memeriksa ulang berkala 5 detik (maks 30 detik) supaya hilang sendiri setelah auto-sync awal berhasil. Test regresi yafi_v172_sync_banner_test.dart.
+- Release v1.7.2 terbit 2026-12-13 21:28 WIB, APK 65.790.260 byte. Belum teruji di HP user.
+
+## v1.8.0+39 — Varian C Ungu Audit (2026-12-14)
+- Warna resmi DaFin pilihan user: header ungu gradasi gelap #1B0F3B ke
+  #6D28D9 bergelombang bertepi emas, aksen emas, badan terang ungu sangat
+  muda, ikon/navigasi aktif ungu, tombol tambah emas di tengah. Navy lama
+  dinilai kurang berkarakter; motif Islam ditolak untuk aplikasi keuangan.
+- Diterapkan lewat token tema (lib/core/theme.dart) + PurpleWaveHeader:
+  Welcome ungu-emas, Beranda sapaan + Total Saldo menyatu di header
+  gelombang, AppBar ungu bertepi emas di semua halaman (Transaksi, Tambah
+  Transaksi, Laporan, Unit/Lembaga, Profil, Pengaturan), PDF laporan
+  ungu-emas. Fungsi, alur PIN/login, banner sinkronisasi, pencarian/filter
+  tidak berubah. Package, logo, nama organisasi tidak berubah.
+- Test test/yafi_v180_ungu_audit_test.dart; label test v1.3.5 disesuaikan.
+- Figma terhubung tetapi batas plan Starter tercapai; visual acuan di
+  workspace/your_files/dafin-beranda-varian/.

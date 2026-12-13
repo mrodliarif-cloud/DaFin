@@ -1,19 +1,28 @@
 import 'package:flutter/material.dart';
 
-/// Design token Yayasan Finance — sesuai mockup.
-/// Primer navy, sekunder teal/hijau, latar netral terang.
+/// Design token DaFin v1.8.0 — varian C Ungu Audit (pilihan user
+/// 2026-12-14): header ungu gradasi gelap #1B0F3B ke #6D28D9
+/// bergelombang bertepi emas, aksen emas, badan terang ungu sangat muda.
+/// Nama token lama (navy/primary) dipertahankan agar seluruh layar ikut
+/// berubah tanpa mengubah logika.
 class AppColors {
-  static const navy = Color(0xFF0B2E6B);
-  static const navyDark = Color(0xFF082452);
-  static const primary = Color(0xFF1E40AF);
+  static const purpleDeep = Color(0xFF1B0F3B);
+  static const purple = Color(0xFF6D28D9);
+  static const purpleMid = Color(0xFF4C1D95);
+  static const gold = Color(0xFFC9A227);
+  static const goldLight = Color(0xFFF2D57E);
+  static const lavender = Color(0xFFEDE7FA);
+  static const navy = Color(0xFF2A1454);
+  static const navyDark = Color(0xFF1B0F3B);
+  static const primary = Color(0xFF6D28D9);
   static const teal = Color(0xFF0E9F6E);
   static const green = Color(0xFF16A34A);
   static const lightGreen = Color(0xFF86EFAC);
-  static const background = Color(0xFFF4F6FA);
+  static const background = Color(0xFFF7F3FF);
   static const surface = Colors.white;
-  static const ink = Color(0xFF1E293B);
-  static const muted = Color(0xFF64748B);
-  static const border = Color(0xFFE2E8F0);
+  static const ink = Color(0xFF1E1533);
+  static const muted = Color(0xFF6F6785);
+  static const border = Color(0xFFE9E2F7);
   static const success = Color(0xFF16A34A);
   static const warning = Color(0xFFF59E0B);
   static const error = Color(0xFFDC2626);
@@ -25,7 +34,7 @@ class AppTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: seed,
       primary: AppColors.primary,
-      secondary: AppColors.teal,
+      secondary: AppColors.gold,
       error: AppColors.error,
       surface: AppColors.surface,
     );
@@ -34,9 +43,10 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.background,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.purpleMid,
         foregroundColor: Colors.white,
         centerTitle: false,
+        shape: const Border(bottom: BorderSide(color: AppColors.gold, width: 2)),
         elevation: 0,
         titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white),
       ),
@@ -78,6 +88,47 @@ class AppTheme {
       ),
     );
   }
+}
+
+/// Header ungu gradasi bergelombang bertepi emas (varian C).
+class PurpleWaveHeader extends StatelessWidget {
+  final Widget child;
+  final EdgeInsets padding;
+  const PurpleWaveHeader({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(20, 16, 20, 34)});
+  @override
+  Widget build(BuildContext context) {
+    return ClipPath(
+      clipper: _WaveClipper(),
+      child: Container(
+        width: double.infinity,
+        padding: padding,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.purpleDeep, AppColors.purpleMid, AppColors.purple],
+            stops: [0.0, 0.55, 1.0],
+          ),
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _WaveClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final p = Path()
+      ..lineTo(0, size.height - 26)
+      ..quadraticBezierTo(size.width * 0.30, size.height, size.width * 0.58, size.height - 18)
+      ..quadraticBezierTo(size.width * 0.82, size.height - 32, size.width, size.height - 22)
+      ..lineTo(size.width, 0)
+      ..close();
+    return p;
+  }
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
 
 /// Format Rupiah Indonesia: Rp 5.000.000 (tanpa desimal).
