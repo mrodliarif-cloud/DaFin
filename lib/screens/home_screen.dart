@@ -108,7 +108,7 @@ class _AppDrawer extends StatelessWidget {
     return Drawer(
       child: ListView(padding: EdgeInsets.zero, children: [
         DrawerHeader(
-          decoration: const BoxDecoration(color: AppColors.navy),
+          decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [AppColors.purpleDeep, AppColors.purpleMid, AppColors.purple])),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               const YayasanLogo(size: 44),

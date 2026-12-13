@@ -75,7 +75,7 @@ class _MasterDataScreenState extends State<MasterDataScreen> with SingleTickerPr
     final user = context.watch<AppState>().user!;
     final canEdit = user.canManageMaster;
     return Scaffold(
-      appBar: AppBar(title: const Text('Master Data')),
+      appBar: WaveAppBar(title: const Text('Master Data')),
       // v1.2.1 — TabBar PINDAH dari AppBar.bottom ke badan layar: di dalam
       // AppBar, teks tab terpotong di tepi bawah dan warnanya redup (label
       // tak aktif memakai warna gelap di atas biru). Di badan layar, tinggi

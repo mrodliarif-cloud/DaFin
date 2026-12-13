@@ -369,7 +369,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       ),
     ]);
 
-    final appBar = AppBar(
+    final appBar = WaveAppBar(
       title: const Text('Rincian Transaksi'),
       actions: [
         IconButton(

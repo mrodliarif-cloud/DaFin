@@ -28,6 +28,27 @@ void main() {
     expect(find.byType(ClipPath), findsWidgets);
   });
 
+  testWidgets('v1.8.0 WaveAppBar gradasi bergelombang', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(appBar: WaveAppBar(title: Text('Transaksi'))),
+    ));
+    expect(find.text('Transaksi'), findsOneWidget);
+    final appBar = tester.widget<AppBar>(find.byType(AppBar));
+    expect(appBar.shape, isNotNull);
+    expect(appBar.flexibleSpace, isA<Container>());
+    final deco = (appBar.flexibleSpace! as Container).decoration! as BoxDecoration;
+    expect(deco.gradient, isA<LinearGradient>());
+  });
+
+  test('v1.8.0 semua halaman memakai WaveAppBar', () {
+    final dir = Directory('lib/screens');
+    for (final f in dir.listSync().whereType<File>()) {
+      final src = f.readAsStringSync();
+      expect(RegExp(r'(?<![A-Za-z])AppBar\(').hasMatch(src), isFalse,
+          reason: f.path);
+    }
+  });
+
   test('v1.8.0 tidak ada navy lama di layar utama', () {
     for (final f in [
       'lib/core/theme.dart',

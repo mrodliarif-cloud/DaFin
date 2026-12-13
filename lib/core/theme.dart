@@ -46,7 +46,6 @@ class AppTheme {
         backgroundColor: AppColors.purpleMid,
         foregroundColor: Colors.white,
         centerTitle: false,
-        shape: const Border(bottom: BorderSide(color: AppColors.gold, width: 2)),
         elevation: 0,
         titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white),
       ),
@@ -97,9 +96,10 @@ class PurpleWaveHeader extends StatelessWidget {
   const PurpleWaveHeader({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(20, 16, 20, 34)});
   @override
   Widget build(BuildContext context) {
-    return ClipPath(
-      clipper: _WaveClipper(),
-      child: Container(
+    return Stack(children: [
+      ClipPath(
+        clipper: _WaveClipper(),
+        child: Container(
         width: double.infinity,
         padding: padding,
         decoration: const BoxDecoration(
@@ -110,10 +110,86 @@ class PurpleWaveHeader extends StatelessWidget {
             stops: [0.0, 0.55, 1.0],
           ),
         ),
-        child: child,
+          child: child,
+        ),
+      ),
+      Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _WaveEdgePainter()))),
+    ]);
+  }
+}
+
+/// Tepi emas mengikuti gelombang header.
+class _WaveEdgePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(0, size.height - 26)
+      ..quadraticBezierTo(size.width * 0.30, size.height, size.width * 0.58, size.height - 18)
+      ..quadraticBezierTo(size.width * 0.82, size.height - 32, size.width, size.height - 22);
+    canvas.drawPath(path, Paint()..color = AppColors.gold..style = PaintingStyle.stroke..strokeWidth = 2.5);
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// AppBar semua halaman: ungu gradasi gelap #1B0F3B ke #6D28D9,
+/// bawah bergelombang bertepi emas (varian C, penegasan user 2026-12-14:
+/// HARUS bergradasi dan bergelombang, bukan ungu datar/header lurus).
+class WaveAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final Widget? title;
+  final List<Widget>? actions;
+  final bool automaticallyImplyLeading;
+  const WaveAppBar({super.key, this.title, this.actions, this.automaticallyImplyLeading = true});
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 18);
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      title: title,
+      actions: actions,
+      automaticallyImplyLeading: automaticallyImplyLeading,
+      backgroundColor: Colors.transparent,
+      foregroundColor: Colors.white,
+      elevation: 0,
+      shape: const _WaveShape(),
+      flexibleSpace: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.purpleDeep, AppColors.purpleMid, AppColors.purple],
+            stops: [0.0, 0.55, 1.0],
+          ),
+        ),
       ),
     );
   }
+}
+
+class _WaveShape extends ShapeBorder {
+  const _WaveShape();
+  @override
+  EdgeInsetsGeometry get dimensions => const EdgeInsets.only(bottom: 18);
+  Path _path(Rect rect) => Path()
+    ..lineTo(rect.left, rect.bottom - 18)
+    ..quadraticBezierTo(rect.left + rect.width * 0.30, rect.bottom, rect.left + rect.width * 0.58, rect.bottom - 12)
+    ..quadraticBezierTo(rect.left + rect.width * 0.82, rect.bottom - 22, rect.right, rect.bottom - 15)
+    ..lineTo(rect.right, rect.top)
+    ..close();
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _path(rect);
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _path(rect);
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    final edge = Path()
+      ..moveTo(rect.left, rect.bottom - 18)
+      ..quadraticBezierTo(rect.left + rect.width * 0.30, rect.bottom, rect.left + rect.width * 0.58, rect.bottom - 12)
+      ..quadraticBezierTo(rect.left + rect.width * 0.82, rect.bottom - 22, rect.right, rect.bottom - 15);
+    canvas.drawPath(edge, Paint()..color = AppColors.gold..style = PaintingStyle.stroke..strokeWidth = 2.5);
+  }
+  @override
+  ShapeBorder scale(double t) => this;
 }
 
 class _WaveClipper extends CustomClipper<Path> {

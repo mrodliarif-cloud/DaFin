@@ -31,7 +31,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Anggaran')),
+      appBar: WaveAppBar(title: const Text('Anggaran')),
       floatingActionButton: user.canInput
           ? FloatingActionButton(onPressed: _addBudget, backgroundColor: AppColors.primary, child: const Icon(Icons.add, color: Colors.white))
           : null,

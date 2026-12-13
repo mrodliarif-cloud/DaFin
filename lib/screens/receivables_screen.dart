@@ -60,7 +60,7 @@ class _ReceivablesScreenState extends State<ReceivablesScreen> {
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Piutang')),
+      appBar: WaveAppBar(title: const Text('Piutang')),
       floatingActionButton: user.canInput
           ? FloatingActionButton(onPressed: _addDialog, backgroundColor: AppColors.primary, child: const Icon(Icons.add, color: Colors.white))
           : null,

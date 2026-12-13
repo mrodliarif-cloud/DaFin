@@ -1625,3 +1625,8 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
 - Test test/yafi_v180_ungu_audit_test.dart; label test v1.3.5 disesuaikan.
 - Figma terhubung tetapi batas plan Starter tercapai; visual acuan di
   workspace/your_files/dafin-beranda-varian/.
+- Penegasan user 2026-12-14: header SEMUA halaman HARUS bergradasi dan
+  bergelombang. Komponen WaveAppBar (gradasi #1B0F3B→#4C1D95→#6D28D9,
+  bentuk bawah gelombang, tepi emas) menggantikan AppBar datar di 32
+  header halaman; PurpleWaveHeader Beranda dan drawer juga gradasi
+  bergelombang bertepi emas.

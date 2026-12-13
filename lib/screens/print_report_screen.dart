@@ -167,7 +167,7 @@ class _PrintReportScreenState extends State<PrintReportScreen> {
     final now = DateTime.now();
     final years = [for (var y = 2024; y <= now.year + 1; y++) y];
     return Scaffold(
-      appBar: AppBar(title: const Text('Cetak Laporan')),
+      appBar: WaveAppBar(title: const Text('Cetak Laporan')),
       body: FutureBuilder<List<Object?>>(
         future: _future,
         builder: (context, snap) {

@@ -53,7 +53,7 @@ class _FormPageScaffold extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(title)),
+        appBar: WaveAppBar(title: Text(title)),
         body: Column(children: [
           Expanded(
             child: SingleChildScrollView(
@@ -299,7 +299,7 @@ class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Tentang Aplikasi')),
+        appBar: WaveAppBar(title: const Text('Tentang Aplikasi')),
         body: SingleChildScrollView(
           padding: scrollBottomPadding(context),
           child: const Column(children: [
@@ -1118,13 +1118,13 @@ class _DebtDetailPageState extends State<DebtDetailPage> {
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user!;
     if (_loading) {
-      return Scaffold(appBar: AppBar(title: Text(_isPiutang ? 'Detail Piutang' : 'Detail Utang')), body: const Center(child: CircularProgressIndicator()));
+      return Scaffold(appBar: WaveAppBar(title: Text(_isPiutang ? 'Detail Piutang' : 'Detail Utang')), body: const Center(child: CircularProgressIndicator()));
     }
     if ((_isPiutang && _receivable == null) || (!_isPiutang && _payable == null)) {
-      return Scaffold(appBar: AppBar(title: const Text('Detail')), body: const Center(child: Text('Data tidak ditemukan.')));
+      return Scaffold(appBar: WaveAppBar(title: const Text('Detail')), body: const Center(child: Text('Data tidak ditemukan.')));
     }
     return Scaffold(
-      appBar: AppBar(title: Text(_party)),
+      appBar: WaveAppBar(title: Text(_party)),
       body: Column(children: [
         Expanded(
           child: SingleChildScrollView(

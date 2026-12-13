@@ -162,7 +162,7 @@ class _AppVersionScreenState extends State<AppVersionScreen> {
     final user = context.watch<AppState>().user;
     if (user == null || !user.isAdmin) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Versi Aplikasi')),
+        appBar: WaveAppBar(title: const Text('Versi Aplikasi')),
         body: const Center(
           child: Padding(
             padding: EdgeInsets.all(24),
@@ -176,7 +176,7 @@ class _AppVersionScreenState extends State<AppVersionScreen> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Versi Aplikasi')),
+      appBar: WaveAppBar(title: const Text('Versi Aplikasi')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(

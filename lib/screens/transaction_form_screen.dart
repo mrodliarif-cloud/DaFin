@@ -176,7 +176,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tambah Transaksi')),
+      appBar: WaveAppBar(title: const Text('Tambah Transaksi')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
