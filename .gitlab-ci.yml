@@ -1,0 +1,58 @@
+# Build APK DaFin di GitLab CI (pengganti GitHub Actions sejak 2026-12-13).
+# Flutter dipin 3.35.7: paket pdf 3.11.1 dan flutter_local_notifications
+# 20.1.0 dipin untuk versi ini (lihat komentar di pubspec.yaml).
+image: ghcr.io/cirruslabs/flutter:3.35.7
+
+variables:
+  PUB_CACHE: "$CI_PROJECT_DIR/.pub-cache"
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+cache:
+  key:
+    files:
+      - pubspec.lock
+      - android/gradle/wrapper/gradle-wrapper.properties
+  paths:
+    - .pub-cache/
+    - .gradle/caches/
+    - .gradle/wrapper/
+
+stages:
+  - build
+
+build-apk:
+  stage: build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  before_script:
+    # Kunci tanda tangan tetap (sidik jari 42:D9:F0:55...E7): decode
+    # keystore yang sama seperti workflow GitHub lama, lalu buat
+    # android/key.properties supaya Gradle memakainya secara eksplisit.
+    - mkdir -p ~/.android && base64 -d android/debug.keystore.b64 > ~/.android/debug.keystore
+    - printf 'storeFile=%s/.android/debug.keystore\nstorePassword=android\nkeyAlias=androiddebugkey\nkeyPassword=android\n' "$HOME" > android/key.properties
+    - flutter --version
+    - flutter pub get
+  script:
+    - flutter test
+    # Build dengan retry: Maven Central kadang 429.
+    - |
+      for i in 1 2 3; do
+        echo "Build attempt $i"
+        flutter build apk --release && break
+        echo "Build gagal, tunggu 60 detik sebelum coba lagi..."
+        sleep 60
+      done
+      test -f build/app/outputs/flutter-apk/app-release.apk
+    - VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+    - cp build/app/outputs/flutter-apk/app-release.apk "DaFin-v$VERSION.apk"
+    - ls -lh "DaFin-v$VERSION.apk"
+    # Cetak sidik jari APK untuk pembuktian kunci tetap.
+    - |
+      APKSIGNER=$(find "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools" -maxdepth 2 -name apksigner -type f 2>/dev/null | sort | tail -1)
+      echo "apksigner: ${APKSIGNER:-tidak ditemukan}"
+      if [ -n "$APKSIGNER" ]; then "$APKSIGNER" verify --print-certs "DaFin-v$VERSION.apk" | grep -E "SHA-256|Signer" || true; fi
+  artifacts:
+    name: "DaFin-apk-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - DaFin-v*.apk
+    expire_in: 30 days
