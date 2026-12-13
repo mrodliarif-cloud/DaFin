@@ -6,7 +6,8 @@ Status per 2026-12-14.
 - Keputusan user 2026-12-14: "coba tetapkan begini tapi warnanya kembalikan kesebelumnya". Tata letak v1.8.0 tetap: header semua halaman bergradasi bergelombang bertepi emas (WaveAppBar/WaveHeader), Beranda satu card Saldo + Pemasukan/Pengeluaran, tombol tambah emas tengah, banner sinkronisasi, fungsi/PIN/login/data nyata tidak berubah.
 - Warna dikembalikan navy-emas sebelumnya: navy #0A1F44 ke #123B8F, emas #C9A227, badan terang netral #F6F7F9. Ungu varian C (#1B0F3B/#4C1D95/#6D28D9/#8B5CF6) dibersihkan dari theme, Welcome, Beranda, ikon, dan PDF laporan (PdfColors.purple900/50 -> navy persis).
 - Test: test/yafi_v180_ungu_audit_test.dart diganti test/yafi_v181_navy_emas_test.dart (versi, token navy-emas, gelombang, tidak ada ungu tersisa). Flutter tidak ada lokal; bukti test lewat CI build.
-- Repo mrodliarif-cloud/DaFin masih privat: install manual sekali, auto update belum jalan. Belum teruji di HP user.
+- Header Beranda full-bleed sampai tepi kiri-kanan-atas HP (keluhan user warna tidak menyatu sampai pinggir): margin card dan celah SafeArea atas dihapus, Pemasukan/Pengeluaran menempel full-bleed di bawah gelombang; halaman lain WaveAppBar full-bleed + status bar transparan ikon terang.
+- Release v1.8.1 terbit 2026-12-14 00:47 WIB. Repo mrodliarif-cloud/DaFin masih privat: install manual sekali, auto update belum jalan. Belum teruji di HP user.
 
 ## v1.8.0+39 — Varian C Ungu Audit (Release terbit 2026-12-14 00:28 WIB)
 - Header semua halaman ungu gradasi bergelombang bertepi emas, Beranda satu card Saldo + Pemasukan/Pengeluaran. Warna ungu kemudian dibatalkan user pada v1.8.1; tata letaknya dipertahankan.
