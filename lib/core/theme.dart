@@ -1,28 +1,27 @@
 import 'package:flutter/material.dart';
 
-/// Design token DaFin v1.8.0 — varian C Ungu Audit (pilihan user
-/// 2026-12-14): header ungu gradasi gelap #1B0F3B ke #6D28D9
-/// bergelombang bertepi emas, aksen emas, badan terang ungu sangat muda.
-/// Nama token lama (navy/primary) dipertahankan agar seluruh layar ikut
-/// berubah tanpa mengubah logika.
+/// Design token DaFin v1.8.1 — tata letak v1.8.0 dipertahankan
+/// (header bergradasi bergelombang bertepi emas, Beranda satu card),
+/// warna dikembalikan ke navy-emas sebelumnya (keputusan user
+/// 2026-12-14): navy #0A1F44 ke #123B8F, emas #C9A227, badan terang netral.
 class AppColors {
-  static const purpleDeep = Color(0xFF1B0F3B);
-  static const purple = Color(0xFF6D28D9);
-  static const purpleMid = Color(0xFF4C1D95);
+  static const navyDeep = Color(0xFF0A1F44);
+  static const blue = Color(0xFF123B8F);
+  static const navyMid = Color(0xFF0E2A5C);
   static const gold = Color(0xFFC9A227);
   static const goldLight = Color(0xFFF2D57E);
-  static const lavender = Color(0xFFEDE7FA);
-  static const navy = Color(0xFF2A1454);
-  static const navyDark = Color(0xFF1B0F3B);
-  static const primary = Color(0xFF6D28D9);
+  static const navySoft = Color(0xFFE3EAF7);
+  static const navy = Color(0xFF0A1F44);
+  static const navyDark = Color(0xFF071633);
+  static const primary = Color(0xFF123B8F);
   static const teal = Color(0xFF0E9F6E);
   static const green = Color(0xFF16A34A);
   static const lightGreen = Color(0xFF86EFAC);
-  static const background = Color(0xFFF7F3FF);
+  static const background = Color(0xFFF6F7F9);
   static const surface = Colors.white;
-  static const ink = Color(0xFF1E1533);
-  static const muted = Color(0xFF6F6785);
-  static const border = Color(0xFFE9E2F7);
+  static const ink = Color(0xFF111827);
+  static const muted = Color(0xFF6B7280);
+  static const border = Color(0xFFE5E7EB);
   static const success = Color(0xFF16A34A);
   static const warning = Color(0xFFF59E0B);
   static const error = Color(0xFFDC2626);
@@ -43,7 +42,7 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.background,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.purpleMid,
+        backgroundColor: AppColors.navyMid,
         foregroundColor: Colors.white,
         centerTitle: false,
         elevation: 0,
@@ -89,11 +88,11 @@ class AppTheme {
   }
 }
 
-/// Header ungu gradasi bergelombang bertepi emas (varian C).
-class PurpleWaveHeader extends StatelessWidget {
+/// Header navy gradasi bergelombang bertepi emas.
+class WaveHeader extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;
-  const PurpleWaveHeader({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(20, 16, 20, 34)});
+  const WaveHeader({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(20, 16, 20, 34)});
   @override
   Widget build(BuildContext context) {
     return Stack(children: [
@@ -106,7 +105,7 @@ class PurpleWaveHeader extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.purpleDeep, AppColors.purpleMid, AppColors.purple],
+            colors: [AppColors.navyDeep, AppColors.navyMid, AppColors.blue],
             stops: [0.0, 0.55, 1.0],
           ),
         ),
@@ -132,9 +131,9 @@ class _WaveEdgePainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// AppBar semua halaman: ungu gradasi gelap #1B0F3B ke #6D28D9,
-/// bawah bergelombang bertepi emas (varian C, penegasan user 2026-12-14:
-/// HARUS bergradasi dan bergelombang, bukan ungu datar/header lurus).
+/// AppBar semua halaman: navy gradasi #0A1F44 ke #123B8F, bawah
+/// bergelombang bertepi emas (tata letak v1.8.0 dipertahankan,
+/// warna navy-emas dikembalikan pada v1.8.1).
 class WaveAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
   final List<Widget>? actions;
@@ -157,7 +156,7 @@ class WaveAppBar extends StatelessWidget implements PreferredSizeWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.purpleDeep, AppColors.purpleMid, AppColors.purple],
+            colors: [AppColors.navyDeep, AppColors.navyMid, AppColors.blue],
             stops: [0.0, 0.55, 1.0],
           ),
         ),

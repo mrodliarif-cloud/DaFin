@@ -108,14 +108,14 @@ class _AppDrawer extends StatelessWidget {
     return Drawer(
       child: ListView(padding: EdgeInsets.zero, children: [
         DrawerHeader(
-          decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [AppColors.purpleDeep, AppColors.purpleMid, AppColors.purple])),
+          decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [AppColors.navyDeep, AppColors.navyMid, AppColors.blue])),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               const YayasanLogo(size: 44),
               const SizedBox(width: 10),
               const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('DaFin', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                const Text('v1.8.0', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                const Text('v1.8.1', style: TextStyle(color: Colors.white70, fontSize: 11)),
               ])),
             ]),
             const SizedBox(height: 12),
@@ -319,12 +319,12 @@ class _DashboardTabState extends State<DashboardTab> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(color: AppColors.border),
-                          boxShadow: [BoxShadow(color: AppColors.purpleDeep.withOpacity(.10), blurRadius: 18, offset: const Offset(0, 8))],
+                          boxShadow: [BoxShadow(color: AppColors.navyDeep.withOpacity(.10), blurRadius: 18, offset: const Offset(0, 8))],
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(24),
                           child: Column(children: [
-                    PurpleWaveHeader(
+                    WaveHeader(
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -341,7 +341,7 @@ class _DashboardTabState extends State<DashboardTab> {
                             children: [
                               const Text('Assalamualaikum,',
                                   style: TextStyle(
-                                      color: Color(0xFFD8CCF5), fontSize: 13)),
+                                      color: Color(0xFFC7D7F5), fontSize: 13)),
                               Text(user.name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -375,7 +375,7 @@ class _DashboardTabState extends State<DashboardTab> {
                               children: [
                                 const Text('TOTAL SALDO YAYASAN',
                                     style: TextStyle(
-                                        color: Color(0xFFD8CCF5),
+                                        color: Color(0xFFC7D7F5),
                                         fontSize: 13)),
                                 const SizedBox(height: 6),
                                 Text(formatRp(s.balance),
@@ -389,7 +389,7 @@ class _DashboardTabState extends State<DashboardTab> {
                                   const SizedBox(width: 8),
                                   const Text('vs tanggal sama bulan kemarin',
                                       style: TextStyle(
-                                          color: Color(0xFFD8CCF5),
+                                          color: Color(0xFFC7D7F5),
                                           fontSize: 12)),
                                 ]),
                                 if (spark.isNotEmpty) ...[

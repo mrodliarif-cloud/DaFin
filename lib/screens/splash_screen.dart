@@ -126,7 +126,7 @@ class WelcomeView extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF1B0F3B), Color(0xFF4C1D95), Color(0xFF6D28D9), Color(0xFF8B5CF6)],
+            colors: [Color(0xFF071633), Color(0xFF0A1F44), Color(0xFF123B8F), Color(0xFF1D4EAD)],
             stops: [0.0, 0.45, 0.82, 1.0],
           ),
         ),

@@ -1,6 +1,15 @@
-# IMPLEMENTATION_STATUS — DaFin v1.5.1+33 (dulu: YaFi)
+# IMPLEMENTATION_STATUS — DaFin v1.8.1+40 (dulu: YaFi)
 
-Status per 2026-12-13.
+Status per 2026-12-14.
+
+## v1.8.1+40 — Tata letak v1.8.0 dipertahankan, warna kembali navy-emas
+- Keputusan user 2026-12-14: "coba tetapkan begini tapi warnanya kembalikan kesebelumnya". Tata letak v1.8.0 tetap: header semua halaman bergradasi bergelombang bertepi emas (WaveAppBar/WaveHeader), Beranda satu card Saldo + Pemasukan/Pengeluaran, tombol tambah emas tengah, banner sinkronisasi, fungsi/PIN/login/data nyata tidak berubah.
+- Warna dikembalikan navy-emas sebelumnya: navy #0A1F44 ke #123B8F, emas #C9A227, badan terang netral #F6F7F9. Ungu varian C (#1B0F3B/#4C1D95/#6D28D9/#8B5CF6) dibersihkan dari theme, Welcome, Beranda, ikon, dan PDF laporan (PdfColors.purple900/50 -> navy persis).
+- Test: test/yafi_v180_ungu_audit_test.dart diganti test/yafi_v181_navy_emas_test.dart (versi, token navy-emas, gelombang, tidak ada ungu tersisa). Flutter tidak ada lokal; bukti test lewat CI build.
+- Repo mrodliarif-cloud/DaFin masih privat: install manual sekali, auto update belum jalan. Belum teruji di HP user.
+
+## v1.8.0+39 — Varian C Ungu Audit (Release terbit 2026-12-14 00:28 WIB)
+- Header semua halaman ungu gradasi bergelombang bertepi emas, Beranda satu card Saldo + Pemasukan/Pengeluaran. Warna ungu kemudian dibatalkan user pada v1.8.1; tata letaknya dipertahankan.
 
 ## v1.5.1+33 — Logo yayasan kembali + alamat update repo baru (TER-PUSH, Release BELUM terbit per 19:02 WIB)
 - Penyebab logo berubah di v1.5.0: workflow repo baru kehilangan langkah decode `android/yayasan_logo.b64` dari workflow repo lama, dan ikon adaptif vector ikut ter-push. Perbaikan tanpa ubah workflow: `android/app/build.gradle.kts` men-decode base64 logo yayasan (sudah ada di repo) ke `ic_launcher.png`/`ic_launcher_round.png` tiap mipmap saat konfigurasi Gradle dan menghapus `mipmap-anydpi-v26`. Logo dalam aplikasi memang sudah tertanam base64 di `lib/data/logo_asset.dart`.
@@ -1634,3 +1643,8 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
   Saldo — header ungu gradasi bergelombang (Total Saldo + chip persen +
   sparkline), bagian bawah card yang sama Pemasukan/Pengeluaran
   berdampingan dipisah garis tipis.
+- Release v1.8.0 terbit 2026-12-14 00:28 WIB, APK DaFin-v1.8.0.apk
+  65.790.260 byte, dibangun ulang 00:32 WIB sesudah commit satu card
+  528f520: https://github.com/mrodliarif-cloud/DaFin/releases/download/v1.8.0/DaFin-v1.8.0.apk
+  Repo privat: install manual sekali, auto update belum jalan. Belum
+  teruji di HP user.

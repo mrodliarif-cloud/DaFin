@@ -436,9 +436,9 @@ String _tglSingkat(String ymd) =>
 /// Murni fungsi pembentuk dokumen (tanpa akses DB).
 Future<Uint8List> buildReportPdf(PdfReportData d) async {
   final doc = pw.Document();
-  final headerStyle = pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900);
-  final sectionStyle = pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900);
-  final subStyle = pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900);
+  final headerStyle = pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44));
+  final sectionStyle = pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44));
+  final subStyle = pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44));
   final cellStyle = pw.TextStyle(fontSize: 10);
 
   /// Bungkus bagian pendek agar judul + isi pindah utuh ke halaman berikut
@@ -508,9 +508,9 @@ Future<Uint8List> buildReportPdf(PdfReportData d) async {
         pw.Row(children: [
           pw.Expanded(
               child: pw.Text(label,
-                  style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900))),
+                  style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44)))),
           pw.Text(formatRp(total),
-              style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900)),
+              style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44))),
           pw.SizedBox(width: 60),
         ]),
       ]);
@@ -556,7 +556,7 @@ Future<Uint8List> buildReportPdf(PdfReportData d) async {
       if (d.transferNet != 0) row('Pindah Saldo antar Unit', d.transferNet),
       pw.Container(
         padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-        decoration: pw.BoxDecoration(color: PdfColors.purple900, borderRadius: pw.BorderRadius.circular(4)),
+        decoration: pw.BoxDecoration(color: const PdfColor.fromInt(0xFF0A1F44), borderRadius: pw.BorderRadius.circular(4)),
         child: pw.Row(children: [
           pw.Expanded(
             child: pw.Text('Saldo Akhir',
@@ -577,10 +577,10 @@ Future<Uint8List> buildReportPdf(PdfReportData d) async {
     final expenseGroups = groupDetailByCategory(d.detailRows, income: false);
 
     pw.TableRow subHeading(String text) => pw.TableRow(
-          decoration: const pw.BoxDecoration(color: PdfColors.purple50),
+          decoration: const pw.BoxDecoration(color: const PdfColor.fromInt(0xFFE3EAF7)),
           children: [
             cell('', size: 10),
-            cell(text, bold: true, size: 10, color: PdfColors.purple900),
+            cell(text, bold: true, size: 10, color: const PdfColor.fromInt(0xFF0A1F44)),
             cell('', size: 10),
           ],
         );
@@ -634,7 +634,7 @@ Future<Uint8List> buildReportPdf(PdfReportData d) async {
         // Baris judul bagian — berulang di tiap halaman lanjutan.
         pw.TableRow(
           repeat: true,
-          decoration: const pw.BoxDecoration(color: PdfColors.purple900),
+          decoration: const pw.BoxDecoration(color: const PdfColor.fromInt(0xFF0A1F44)),
           children: [
             cell('', size: 11),
             cell('RINCIAN', bold: true, size: 11, color: PdfColors.white),
@@ -695,11 +695,11 @@ Future<Uint8List> buildReportPdf(PdfReportData d) async {
             ),
           ]),
           pw.SizedBox(height: 4),
-          pw.Divider(color: PdfColors.purple900, thickness: 2),
+          pw.Divider(color: const PdfColor.fromInt(0xFF0A1F44), thickness: 2),
           pw.SizedBox(height: 1),
-          pw.Divider(color: PdfColors.purple900, thickness: 0.5),
+          pw.Divider(color: const PdfColor.fromInt(0xFF0A1F44), thickness: 0.5),
           pw.SizedBox(height: 6),
-          pw.Center(child: pw.Text(_pdfSafe(d.reportTitle), style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900))),
+          pw.Center(child: pw.Text(_pdfSafe(d.reportTitle), style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44)))),
           pw.Center(child: pw.Text('Periode ${_pdfSafe(d.periodLabel)}', style: const pw.TextStyle(fontSize: 11))),
           if (d.filterLabel.isNotEmpty)
             pw.Center(child: pw.Text('Filter: ${_pdfSafe(d.filterLabel)}', style: pw.TextStyle(fontSize: 9, color: PdfColors.grey700))),
@@ -773,8 +773,8 @@ Future<Uint8List> buildCategoryPdf({
   String? ketuaName,
 }) async {
   final doc = pw.Document();
-  final headerStyle = pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900);
-  final sectionStyle = pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900);
+  final headerStyle = pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44));
+  final sectionStyle = pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44));
   final cellStyle = pw.TextStyle(fontSize: 10);
   final cellBold = pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold);
   doc.addPage(
@@ -798,11 +798,11 @@ Future<Uint8List> buildCategoryPdf({
             ),
           ]),
           pw.SizedBox(height: 4),
-          pw.Divider(color: PdfColors.purple900, thickness: 2),
+          pw.Divider(color: const PdfColor.fromInt(0xFF0A1F44), thickness: 2),
           pw.SizedBox(height: 1),
-          pw.Divider(color: PdfColors.purple900, thickness: 0.5),
+          pw.Divider(color: const PdfColor.fromInt(0xFF0A1F44), thickness: 0.5),
           pw.SizedBox(height: 6),
-          pw.Center(child: pw.Text(_pdfSafe('ANALISIS KATEGORI $typeLabel'.toUpperCase()), style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.purple900))),
+          pw.Center(child: pw.Text(_pdfSafe('ANALISIS KATEGORI $typeLabel'.toUpperCase()), style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFF0A1F44)))),
           pw.Center(child: pw.Text('Periode ${_pdfSafe(periodLabel)}', style: const pw.TextStyle(fontSize: 11))),
           if (filterLabel.isNotEmpty)
             pw.Center(child: pw.Text('Filter: ${_pdfSafe(filterLabel)}', style: pw.TextStyle(fontSize: 9, color: PdfColors.grey700))),
