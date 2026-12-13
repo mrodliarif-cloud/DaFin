@@ -19,7 +19,7 @@ void main() {
   test('v1.7.2 audit login tidak terhitung perubahan data', () {
     final src = File('lib/data/database.dart').readAsStringSync();
     final fn = src.substring(src.indexOf('latestChangeAt()'));
-    final query = fn.substring(0, fn.indexOf(';'));
+    final query = fn.substring(fn.indexOf('rawQuery'), fn.indexOf(');'));
     // Daftar putih modul data tersinkron; Autentikasi tidak termasuk.
     expect(query.contains("module IN ('Transaksi'"), isTrue);
     expect(query.contains('Autentikasi'), isFalse);
