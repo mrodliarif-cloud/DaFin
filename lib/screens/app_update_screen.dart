@@ -240,7 +240,7 @@ class _AppUpdateScreenState extends State<AppUpdateScreen> {
     return PopScope(
       canPop: !forced,
       child: Scaffold(
-        appBar: WaveAppBar(
+        appBar: AppBar(
           title: Text(forced ? 'Wajib Update' : 'Update Aplikasi'),
           automaticallyImplyLeading: !forced,
         ),

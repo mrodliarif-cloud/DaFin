@@ -57,7 +57,7 @@ class _ChangeRequestsScreenState extends State<ChangeRequestsScreen> {
     final state = context.watch<AppState>();
     final isAdmin = state.user?.isAdmin ?? false;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Permintaan Perubahan')),
+      appBar: AppBar(title: const Text('Permintaan Perubahan')),
       body: FutureBuilder<List<ChangeRequest>>(
         future: _future,
         builder: (context, snap) {

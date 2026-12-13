@@ -152,7 +152,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user;
-    if (_loading) return Scaffold(appBar: WaveAppBar(title: const Text('Detail Transaksi')), body: const Center(child: CircularProgressIndicator()));
+    if (_loading) return Scaffold(appBar: AppBar(title: const Text('Detail Transaksi')), body: const Center(child: CircularProgressIndicator()));
     // v1.2.1: sesi hilang (mis. dibuka dari notifikasi setelah logout) —
     // tampilkan halaman informatif, jangan crash pada `user!`.
     if (user == null) {
@@ -176,7 +176,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     }
     final isIn = t.isIncome;
     return Scaffold(
-      appBar: WaveAppBar(title: Text(t.number)),
+      appBar: AppBar(title: Text(t.number)),
       body: SingleChildScrollView(
         padding: scrollBottomPadding(context),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -313,7 +313,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
   /// Halaman informatif dengan tombol Kembali — dipakai saat sesi berakhir
   /// atau transaksi tidak ditemukan, supaya layar tidak pernah blank/crash.
   Widget _infoPage({required IconData icon, required String heading, required String message}) => Scaffold(
-        appBar: WaveAppBar(title: const Text('Detail Transaksi')),
+        appBar: AppBar(title: const Text('Detail Transaksi')),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),

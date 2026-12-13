@@ -12,7 +12,7 @@ class AuditLogScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Audit Log')),
+      appBar: AppBar(title: const Text('Audit Log')),
       body: FutureBuilder<List<AuditLog>>(
         future: context.read<AppState>().repo.listAuditLogs(),
         builder: (context, snap) {
@@ -146,7 +146,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Notifikasi')),
+      appBar: AppBar(title: const Text('Notifikasi')),
       body: Column(children: [
         // Kartu izin notifikasi sistem (v1.2.6) — disembunyikan bila
         // plugin tidak tersedia (notApplicable).

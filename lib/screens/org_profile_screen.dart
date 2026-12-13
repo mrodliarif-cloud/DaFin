@@ -64,7 +64,7 @@ class _OrgProfileScreenState extends State<OrgProfileScreen> {
     final user = context.watch<AppState>().user!;
     final canEdit = user.canManageMaster;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Profil Yayasan')),
+      appBar: AppBar(title: const Text('Profil Yayasan')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(

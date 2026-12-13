@@ -16,7 +16,7 @@ class ReportsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Laporan Keuangan')),
+      appBar: AppBar(title: const Text('Laporan Keuangan')),
       body: FutureBuilder<({int income, int expense, int balance})>(
         future: context.read<AppState>().repo.summary(),
         builder: (context, snap) {

@@ -54,8 +54,8 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButton: user.canInput
           ? FloatingActionButton(
               onPressed: () => Navigator.pushNamed(context, '/transaction-form'),
-              backgroundColor: AppColors.gold,
-              shape: const CircleBorder(side: BorderSide(color: Colors.white, width: 3)),
+              backgroundColor: AppColors.navy,
+              shape: const CircleBorder(),
               child: const Icon(Icons.add, color: Colors.white, size: 30),
             )
           : null,
@@ -108,14 +108,14 @@ class _AppDrawer extends StatelessWidget {
     return Drawer(
       child: ListView(padding: EdgeInsets.zero, children: [
         DrawerHeader(
-          decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [AppColors.navyDeep, AppColors.navyMid, AppColors.blue])),
+          decoration: const BoxDecoration(color: AppColors.navy),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               const YayasanLogo(size: 44),
               const SizedBox(width: 10),
               const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('DaFin', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                const Text('v1.8.1', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                const Text('v1.8.2', style: TextStyle(color: Colors.white70, fontSize: 11)),
               ])),
             ]),
             const SizedBox(height: 12),
@@ -253,7 +253,6 @@ class _DashboardTabState extends State<DashboardTab> {
     final user = app.user!;
     return Scaffold(
       body: SafeArea(
-        top: false,
         bottom: false,
         child: RefreshIndicator(
           onRefresh: _refresh,
@@ -309,18 +308,8 @@ class _DashboardTabState extends State<DashboardTab> {
                 now: now,
               );
               return ListView(
-                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 112),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
                   children: [
-                    // Header full-bleed: sapaan + Total Saldo menyatu di
-                    // navy gradasi bergelombang bertepi emas sampai tepi
-                    // kiri-kanan-atas layar, tanpa margin/celah terang
-                    // (keluhan user 2026-12-14).
-                    WaveHeader(
-                      padding: EdgeInsets.fromLTRB(
-                          20, MediaQuery.of(context).padding.top + 16, 20, 34),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
                     // Sapaan: foto + Assalamualaikum + nama.
                     Row(children: [
                       UserAvatar(
@@ -334,41 +323,60 @@ class _DashboardTabState extends State<DashboardTab> {
                             children: [
                               const Text('Assalamualaikum,',
                                   style: TextStyle(
-                                      color: Color(0xFFC7D7F5), fontSize: 13)),
+                                      color: AppColors.muted, fontSize: 13)),
                               Text(user.name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w800,
-                                      color: Colors.white)),
+                                      color: AppColors.navy)),
                             ]),
                       ),
                       IconButton(
                         icon: const Icon(Icons.notifications_outlined,
-                            color: Colors.white),
+                            color: AppColors.navy),
                         onPressed: () =>
                             Navigator.pushNamed(context, '/notifications'),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.menu, color: Colors.white),
+                        icon: const Icon(Icons.menu, color: AppColors.navy),
                         onPressed: widget.onMenu,
                       ),
                     ]),
                     const SizedBox(height: 20),
+                    const _SyncReminderBanner(),
+                    if (app.updateAvailable && app.updateInfo != null) ...[
+                      AppUpdateBanner(
+                        info: app.updateInfo!,
+                        onUpdate: () =>
+                            Navigator.pushNamed(context, '/app-update'),
+                      ),
+                      const SizedBox(height: 14),
+                    ],
                     // Total Saldo.
                     Material(
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () => Navigator.pushNamed(context, '/units'),
+                        borderRadius: BorderRadius.circular(20),
                         child: Ink(
                           width: double.infinity,
+                          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFF123A8F), Color(0xFF071C4D)],
+                            ),
+                          ),
                           child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text('TOTAL SALDO YAYASAN',
+                                const Text('Total Saldo',
                                     style: TextStyle(
-                                        color: Color(0xFFC7D7F5),
+                                        color: Color(0xFFB9C8EA),
                                         fontSize: 13)),
                                 const SizedBox(height: 6),
                                 Text(formatRp(s.balance),
@@ -380,9 +388,9 @@ class _DashboardTabState extends State<DashboardTab> {
                                 Row(children: [
                                   _pctChip(pct),
                                   const SizedBox(width: 8),
-                                  const Text('vs tanggal sama bulan kemarin',
+                                  const Text('vs bulan kemarin',
                                       style: TextStyle(
-                                          color: Color(0xFFC7D7F5),
+                                          color: Color(0xFFB9C8EA),
                                           fontSize: 12)),
                                 ]),
                                 if (spark.isNotEmpty) ...[
@@ -398,34 +406,19 @@ class _DashboardTabState extends State<DashboardTab> {
                         ),
                       ),
                     ),
-                          ]),
-                    ),
-                    // Pemasukan & Pengeluaran: satu blok dengan Saldo,
-                    // menempel full-bleed di bawah gelombang, berdampingan
-                    // dipisah garis tipis (usulan user).
-                    Container(
-                      color: Colors.white,
-                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
-                      child: Row(children: [
-                        Expanded(child: _sumSection(context, 'Pemasukan', monthRow.income, AppColors.teal, Icons.arrow_downward, true)),
-                        Container(width: 1, height: 56, color: AppColors.border),
-                        const SizedBox(width: 16),
-                        Expanded(child: _sumSection(context, 'Pengeluaran', monthRow.expense, AppColors.error, Icons.arrow_upward, false)),
-                      ]),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                      child: Column(children: [
-                    const _SyncReminderBanner(),
-                    if (app.updateAvailable && app.updateInfo != null) ...[
-                      AppUpdateBanner(
-                        info: app.updateInfo!,
-                        onUpdate: () =>
-                            Navigator.pushNamed(context, '/app-update'),
-                      ),
-                      const SizedBox(height: 14),
-                    ],
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 14),
+                    Row(children: [
+                      Expanded(
+                          child: _sumCard(context, 'Pemasukan',
+                              monthRow.income, AppColors.teal,
+                              Icons.arrow_downward, true)),
+                      const SizedBox(width: 14),
+                      Expanded(
+                          child: _sumCard(context, 'Pengeluaran',
+                              monthRow.expense, AppColors.error,
+                              Icons.arrow_upward, false)),
+                    ]),
+                    const SizedBox(height: 24),
                     Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -447,8 +440,6 @@ class _DashboardTabState extends State<DashboardTab> {
                           icon: Icons.receipt_long_outlined,
                           title: 'Belum ada transaksi',
                           subtitle: ''),
-                      ]),
-                    ),
                   ]);
             },
           ),
@@ -481,26 +472,6 @@ class _DashboardTabState extends State<DashboardTab> {
       child: Text(text,
           style: const TextStyle(
               color: Color(0xFFF2D57E), fontWeight: FontWeight.w800)),
-    );
-  }
-
-  /// Bagian Pemasukan/Pengeluaran di dalam card Saldo (tanpa card sendiri).
-  Widget _sumSection(BuildContext context, String label, int value, Color color, IconData icon, bool income) {
-    return InkWell(
-      onTap: () => Navigator.pushNamed(context, '/category-analysis', arguments: categoryAnalysisArgsForSumCard(income)),
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Container(width: 26, height: 26, decoration: BoxDecoration(color: color.withOpacity(.14), shape: BoxShape.circle), child: Icon(icon, size: 15, color: color)),
-            const SizedBox(width: 7),
-            Expanded(child: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.muted))),
-          ]),
-          const SizedBox(height: 8),
-          Text(formatRp(value), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.navy)),
-        ]),
-      ),
     );
   }
 

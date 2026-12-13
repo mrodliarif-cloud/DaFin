@@ -56,7 +56,7 @@ class _UnitsScreenState extends State<UnitsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Unit / Lembaga')),
+      appBar: AppBar(title: const Text('Unit / Lembaga')),
       body: FutureBuilder(
         future: _balances,
         builder: (context, snap) {

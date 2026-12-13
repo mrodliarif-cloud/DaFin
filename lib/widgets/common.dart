@@ -262,7 +262,7 @@ const categoryPalette = [
   AppColors.teal,
   AppColors.primary,
   Colors.orange,
-  Color(0xFF123B8F),
+  Colors.purple,
   AppColors.green,
   AppColors.error,
   Colors.amber,

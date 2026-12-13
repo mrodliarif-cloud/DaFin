@@ -195,7 +195,7 @@ class _ExcelImportScreenState extends State<ExcelImportScreen> {
     final user = context.watch<AppState>().user!;
     final result = _result;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Impor Excel')),
+      appBar: AppBar(title: const Text('Impor Excel')),
       body: _loadingMaster
           ? const Center(child: CircularProgressIndicator())
           : ListView(

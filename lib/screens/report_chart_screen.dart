@@ -176,7 +176,7 @@ class _ReportChartScreenState extends State<ReportChartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(
+      appBar: AppBar(
         title: const Text('Grafik Keuangan'),
         actions: [
           IconButton(

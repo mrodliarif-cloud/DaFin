@@ -301,7 +301,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final app = context.watch<AppState>();
     final user = app.user!;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Pengaturan')),
+      appBar: AppBar(title: const Text('Pengaturan')),
       // Padding bawah 112px + inset sistem (v1.2.6): konten terakhir
       // tidak tertutup FAB (+) / bar bawah. Dipakai scrollBottomPadding()
       // supaya inset navigasi sistem ikut dihitung — padding 112 mentah
@@ -535,7 +535,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        const Center(child: Text('DaFin v1.8.1 • SQLite lokal + Supabase', style: TextStyle(fontSize: 12, color: AppColors.muted))),
+        const Center(child: Text('DaFin v1.8.2 • SQLite lokal + Supabase', style: TextStyle(fontSize: 12, color: AppColors.muted))),
       ]),
     );
   }
@@ -647,7 +647,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user!;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Profil Saya')),
+      appBar: AppBar(title: const Text('Profil Saya')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -786,7 +786,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Ubah Password')),
+      appBar: AppBar(title: const Text('Ubah Password')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -968,9 +968,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return Scaffold(appBar: WaveAppBar(title: const Text('Keamanan')), body: const Center(child: CircularProgressIndicator()));
+    if (_loading) return Scaffold(appBar: AppBar(title: const Text('Keamanan')), body: const Center(child: CircularProgressIndicator()));
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Keamanan')),
+      appBar: AppBar(title: const Text('Keamanan')),
       body: ListView(padding: scrollBottomPadding(context), children: [
         Card(
           child: Padding(
@@ -1150,7 +1150,7 @@ class _UsersScreenState extends State<UsersScreen> {
   Widget build(BuildContext context) {
     final me = context.watch<AppState>().user!;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Kelola Pengguna')),
+      appBar: AppBar(title: const Text('Kelola Pengguna')),
       floatingActionButton: FloatingActionButton(
         onPressed: _addUser,
         backgroundColor: AppColors.navy,

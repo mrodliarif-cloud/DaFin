@@ -60,7 +60,7 @@ class _PayablesScreenState extends State<PayablesScreen> {
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user!;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Utang')),
+      appBar: AppBar(title: const Text('Utang')),
       floatingActionButton: user.canInput
           ? FloatingActionButton(onPressed: _addDialog, backgroundColor: AppColors.primary, child: const Icon(Icons.add, color: Colors.white))
           : null,

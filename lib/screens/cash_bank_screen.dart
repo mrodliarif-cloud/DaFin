@@ -43,7 +43,7 @@ class _CashBankScreenState extends State<CashBankScreen> {
   Widget build(BuildContext context) {
     final user = context.watch<AppState>().user!;
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Kas & Bank')),
+      appBar: AppBar(title: const Text('Kas & Bank')),
       body: FutureBuilder<List<CashBankAccount>>(
         future: _load(),
         builder: (context, snap) {

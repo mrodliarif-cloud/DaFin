@@ -297,7 +297,7 @@ class _CategoryAnalysisScreenState extends State<CategoryAnalysisScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Analisis Kategori')),
+      appBar: AppBar(title: const Text('Analisis Kategori')),
       body: FutureBuilder<List<Tx>>(
         future: _future,
         builder: (context, snap) {

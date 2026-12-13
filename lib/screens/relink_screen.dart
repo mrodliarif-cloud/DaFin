@@ -104,7 +104,7 @@ class _RelinkAuthPageState extends State<RelinkAuthPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WaveAppBar(title: const Text('Hubungkan Ulang Sinkronisasi')),
+      appBar: AppBar(title: const Text('Hubungkan Ulang Sinkronisasi')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

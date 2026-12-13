@@ -90,7 +90,7 @@ class _SplashScreenState extends State<SplashScreen> {
       sessionUserId: app.user?.id,
     );
     if (!mounted) return;
-    // v1.6.1: welcome menunggu ketukan tombol Bismillah;
+    // v1.6.0: welcome menunggu ketukan tombol Bismillah;
     // rute tujuan (layar kunci/login/home) ditentukan seperti sebelumnya.
     setState(() {
       _route = route;
@@ -126,7 +126,7 @@ class WelcomeView extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF071633), Color(0xFF0A1F44), Color(0xFF123B8F), Color(0xFF1D4EAD)],
+            colors: [Color(0xFF0A1F5C), Color(0xFF123A8F), Color(0xFF8A6D1F), Color(0xFFD9B45B)],
             stops: [0.0, 0.45, 0.82, 1.0],
           ),
         ),
@@ -169,8 +169,8 @@ class WelcomeView extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: onEnter,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: gold,
-                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF0A1F5C),
                       disabledBackgroundColor: Colors.white70,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
                       elevation: 0,
@@ -183,7 +183,7 @@ class WelcomeView extends StatelessWidget {
                 const SizedBox(height: 22),
                 const Text(
                   'MRA Digital Solution',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white, letterSpacing: 1.2),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF3A2E08), letterSpacing: 1.2),
                 ),
                 const SizedBox(height: 18),
               ],
@@ -195,7 +195,7 @@ class WelcomeView extends StatelessWidget {
   }
 }
 
-/// Ilustrasi grafik naik emas-ungu (dekorasi welcome, bukan data).
+/// Ilustrasi grafik naik emas-navy (dekorasi welcome, bukan data).
 class _RisingChartPainter extends CustomPainter {
   const _RisingChartPainter();
 
