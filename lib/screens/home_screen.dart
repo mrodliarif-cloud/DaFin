@@ -312,6 +312,18 @@ class _DashboardTabState extends State<DashboardTab> {
                   children: [
                     // Header varian C: sapaan + Total Saldo menyatu di
                     // ungu gradasi bergelombang bertepi emas.
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: AppColors.border),
+                          boxShadow: [BoxShadow(color: AppColors.purpleDeep.withOpacity(.10), blurRadius: 18, offset: const Offset(0, 8))],
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(24),
+                          child: Column(children: [
                     PurpleWaveHeader(
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -395,6 +407,21 @@ class _DashboardTabState extends State<DashboardTab> {
                     ),
                           ]),
                     ),
+                    // Pemasukan & Pengeluaran: satu card dengan Saldo,
+                    // berdampingan dipisah garis tipis (usulan user).
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+                      child: Row(children: [
+                        Expanded(child: _sumSection(context, 'Pemasukan', monthRow.income, AppColors.teal, Icons.arrow_downward, true)),
+                        Container(width: 1, height: 56, color: AppColors.border),
+                        const SizedBox(width: 16),
+                        Expanded(child: _sumSection(context, 'Pengeluaran', monthRow.expense, AppColors.error, Icons.arrow_upward, false)),
+                      ]),
+                    ),
+                          ]),
+                        ),
+                      ),
+                    ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
                       child: Column(children: [
@@ -407,18 +434,7 @@ class _DashboardTabState extends State<DashboardTab> {
                       ),
                       const SizedBox(height: 14),
                     ],
-                    Row(children: [
-                      Expanded(
-                          child: _sumCard(context, 'Pemasukan',
-                              monthRow.income, AppColors.teal,
-                              Icons.arrow_downward, true)),
-                      const SizedBox(width: 14),
-                      Expanded(
-                          child: _sumCard(context, 'Pengeluaran',
-                              monthRow.expense, AppColors.error,
-                              Icons.arrow_upward, false)),
-                    ]),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 8),
                     Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -474,6 +490,26 @@ class _DashboardTabState extends State<DashboardTab> {
       child: Text(text,
           style: const TextStyle(
               color: Color(0xFFF2D57E), fontWeight: FontWeight.w800)),
+    );
+  }
+
+  /// Bagian Pemasukan/Pengeluaran di dalam card Saldo (tanpa card sendiri).
+  Widget _sumSection(BuildContext context, String label, int value, Color color, IconData icon, bool income) {
+    return InkWell(
+      onTap: () => Navigator.pushNamed(context, '/category-analysis', arguments: categoryAnalysisArgsForSumCard(income)),
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Container(width: 26, height: 26, decoration: BoxDecoration(color: color.withOpacity(.14), shape: BoxShape.circle), child: Icon(icon, size: 15, color: color)),
+            const SizedBox(width: 7),
+            Expanded(child: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.muted))),
+          ]),
+          const SizedBox(height: 8),
+          Text(formatRp(value), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.navy)),
+        ]),
+      ),
     );
   }
 

@@ -1630,3 +1630,7 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
   bentuk bawah gelombang, tepi emas) menggantikan AppBar datar di 32
   header halaman; PurpleWaveHeader Beranda dan drawer juga gradasi
   bergelombang bertepi emas.
+- Beranda v1.8.0: Pemasukan dan Pengeluaran dijadikan SATU card dengan
+  Saldo — header ungu gradasi bergelombang (Total Saldo + chip persen +
+  sparkline), bagian bawah card yang sama Pemasukan/Pengeluaran
+  berdampingan dipisah garis tipis.
