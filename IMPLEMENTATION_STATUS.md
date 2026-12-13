@@ -1597,3 +1597,9 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
 - Logika murni shouldShowSyncBanner + test yafi_v161_sync_banner_test.
 - Welcome v1.6.0 terbit: Release DaFin v1.6.0, APK 65.790.148 byte,
   tombol welcome "Bismillah".
+
+## v1.7.0+36 — Redesign Beranda simple profesional (2026-12-13)
+- Atas: foto pengguna + "Assalamualaikum, <nama>".
+- Card Total Saldo navy-emas: persen vs tanggal sama bulan kemarin dari transaksi nyata (netral "—" bila saldo pembanding 0) + sparkline saldo 30 hari bila ada mutasi nyata. Grafik besar di Beranda dihapus; grafik lengkap tetap di Laporan.
+- Card Pemasukan & Pengeluaran bulan berjalan. Card Piutang & Utang dihapus dari Beranda (halaman Piutang/Utang tetap ada di menu).
+- Test: yafi_v170_home_test.dart (6 test logika persen/sparkline); test lama v1.3.5/v1.3.8 disesuaikan label baru. Lokal: 383/383 test hijau.

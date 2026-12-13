@@ -306,12 +306,13 @@ void main() {
       expect(find.text('Rp 600.000'), findsNothing);
       // Saldo (kartu biru) tetap sepanjang waktu + saldo awal unit.
       expect(find.text('Rp 15.400.000'), findsOneWidget);
-      expect(find.text('Ketuk untuk rincian per kategori'), findsNWidgets(2));
+      expect(find.text('Pemasukan'), findsOneWidget);
+      expect(find.text('Pengeluaran'), findsOneWidget);
     });
 
     testWidgets('ketuk Total Pemasukan → /category-analysis pemasukan',
         (tester) async {
-      final args = await pumpHomeAndTapCard(tester, 'Total Pemasukan');
+      final args = await pumpHomeAndTapCard(tester, 'Pemasukan');
       expect(args, isNotNull);
       final parsed = categoryAnalysisArgs(args);
       expect(parsed.unit, isNull);
@@ -321,7 +322,7 @@ void main() {
 
     testWidgets('ketuk Total Pengeluaran → /category-analysis pengeluaran',
         (tester) async {
-      final args = await pumpHomeAndTapCard(tester, 'Total Pengeluaran');
+      final args = await pumpHomeAndTapCard(tester, 'Pengeluaran');
       expect(args, isNotNull);
       final parsed = categoryAnalysisArgs(args);
       expect(parsed.unit, isNull);
