@@ -54,7 +54,7 @@ import 'supabase_config.dart';
 
 /// Versi aplikasi yang terinstall. HARUS sama dengan `version:` di
 /// pubspec.yaml (bagian sebelum '+') — perbarui keduanya di setiap rilis.
-const String kAppVersion = '1.5.0';
+const String kAppVersion = '1.5.1';
 
 /// Kunci SharedPreferences: versi terakhir yang sudah dinotifikasi
 /// (notifikasi update dikirim SEKALI per versi).
@@ -235,7 +235,7 @@ String githubReleaseApkUrl(String version) {
   if (v.startsWith('v') || v.startsWith('V')) v = v.substring(1).trim();
   if (!isValidVersionText(v)) return '';
   final main = v.split('+').first;
-  return 'https://github.com/takterbatas/yayasan-finance-android/releases/download/v$main/DaFin-v$main.apk';
+  return 'https://github.com/mrodliarif-cloud/DaFin/releases/download/v$main/DaFin-v$main.apk';
 }
 
 /// Bentuk tautan unduh langsung Drive yang terbukti mengembalikan biner

@@ -261,7 +261,7 @@ void main() {
 
   group('githubReleaseApkUrl v1.4.1 — nama asset DaFin-v', () {
     const base =
-        'https://github.com/takterbatas/yayasan-finance-android/releases/download/v1.4.1/DaFin-v1.4.1.apk';
+        'https://github.com/mrodliarif-cloud/DaFin/releases/download/v1.4.1/DaFin-v1.4.1.apk';
 
     test('versi polos → DaFin-v1.4.1.apk', () {
       expect(githubReleaseApkUrl('1.4.1'), base);

@@ -1,6 +1,28 @@
 import java.io.FileInputStream
 import java.util.Properties
 
+// Ikon launcher = logo Yayasan Darul Fiqhi Abadi (v1.5.1, perbaikan pindah
+// repo). File PNG biner tidak bisa ikut snapshot teks ke GitHub, jadi logo
+// disimpan base64 teks di android/yayasan_logo.b64 (sudah ada di repo) dan
+// di-decode di sini saat konfigurasi Gradle, sebelum resource diproses:
+// menimpa ic_launcher.png bawaan Flutter di tiap mipmap dan menghapus ikon
+// adaptif vector lama supaya launcher memakai logo yayasan di semua API.
+// Ini menggantikan langkah decode di workflow repo lama yang hilang saat
+// pindah ke mrodliarif-cloud/DaFin (penyebab logo berubah di v1.5.0).
+val yayasanLogoB64 = rootProject.file("yayasan_logo.b64")
+if (yayasanLogoB64.exists()) {
+    val logoBytes = java.util.Base64.getDecoder()
+        .decode(yayasanLogoB64.readText().replace(Regex("\\s"), ""))
+    val resDir = file("src/main/res")
+    for (density in listOf("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")) {
+        val dir = File(resDir, "mipmap-$density")
+        dir.mkdirs()
+        File(dir, "ic_launcher.png").writeBytes(logoBytes)
+        File(dir, "ic_launcher_round.png").writeBytes(logoBytes)
+    }
+    File(resDir, "mipmap-anydpi-v26").deleteRecursively()
+}
+
 plugins {
     id("com.android.application")
     id("kotlin-android")

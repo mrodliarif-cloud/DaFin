@@ -29,7 +29,7 @@ import 'package:yayasan_finance/screens/app_version_screen.dart';
 /// berjalan dengan YAML baru (workflow ditempel user 2026-12-11).
 
 const _githubUrl139 =
-    'https://github.com/takterbatas/yayasan-finance-android/releases/download/v1.3.9/DaFin-v1.3.9.apk';
+    'https://github.com/mrodliarif-cloud/DaFin/releases/download/v1.3.9/DaFin-v1.3.9.apk';
 
 void main() {
   group('githubReleaseApkUrl v1.3.9 — helper murni', () {
@@ -54,7 +54,7 @@ void main() {
 
     test('versi dua bagian tetap valid', () {
       expect(githubReleaseApkUrl('1.3'),
-          'https://github.com/takterbatas/yayasan-finance-android/releases/download/v1.3/DaFin-v1.3.apk');
+          'https://github.com/mrodliarif-cloud/DaFin/releases/download/v1.3/DaFin-v1.3.apk');
     });
 
     test('kosong → string kosong', () {
