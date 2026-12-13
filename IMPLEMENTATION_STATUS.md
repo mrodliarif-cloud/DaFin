@@ -1584,7 +1584,7 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
 - Splash menjadi welcome premium navy-emas ala referensi Finvera: logo
   yayasan, "Selamat datang di DaFin", motto "titi, toto, tatak, tutuk.",
   ilustrasi grafik naik emas-navy (dekorasi), tombol
-  "Bismillahirrohmanirrohim" masuk ke rute yang sama seperti sebelumnya
+  "Bismillah" masuk ke rute yang sama seperti sebelumnya
   (layar kunci PIN/sidik jari, login, atau home), branding bawah
   "MRA Digital Solution".
 - Test widget test/yafi_v160_welcome_test.dart.

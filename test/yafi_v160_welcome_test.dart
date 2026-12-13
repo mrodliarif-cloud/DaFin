@@ -11,9 +11,9 @@ void main() {
     ));
     expect(find.text('Selamat datang di DaFin'), findsOneWidget);
     expect(find.text('titi, toto, tatak, tutuk.'), findsOneWidget);
-    expect(find.text('Bismillahirrohmanirrohim'), findsOneWidget);
+    expect(find.text('Bismillah'), findsOneWidget);
     expect(find.text('MRA Digital Solution'), findsOneWidget);
-    await tester.tap(find.text('Bismillahirrohmanirrohim'));
+    await tester.tap(find.text('Bismillah'));
     expect(tapped, isTrue);
   });
 }

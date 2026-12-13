@@ -90,7 +90,7 @@ class _SplashScreenState extends State<SplashScreen> {
       sessionUserId: app.user?.id,
     );
     if (!mounted) return;
-    // v1.6.0: welcome menunggu ketukan tombol Bismillahirrohmanirrohim;
+    // v1.6.0: welcome menunggu ketukan tombol Bismillah;
     // rute tujuan (layar kunci/login/home) ditentukan seperti sebelumnya.
     setState(() {
       _route = route;
@@ -177,7 +177,7 @@ class WelcomeView extends StatelessWidget {
                     ),
                     child: onEnter == null
                         ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3, color: gold))
-                        : const Text('Bismillahirrohmanirrohim', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                        : const Text('Bismillah', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                   ),
                 ),
                 const SizedBox(height: 22),
