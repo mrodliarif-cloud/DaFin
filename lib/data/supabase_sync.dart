@@ -141,6 +141,16 @@ class SyncStatusInfo {
   });
 }
 
+/// Banner pengingat sinkronisasi (v1.6.1): tampil HANYA bila ada
+/// perubahan data lokal sesudah sinkronisasi berhasil terakhir.
+/// Belum pernah sinkron + ada perubahan → tampil. Tidak ada perubahan
+/// → tidak tampil.
+bool shouldShowSyncBanner({DateTime? lastChangeAt, DateTime? lastSyncAt}) {
+  if (lastChangeAt == null) return false;
+  if (lastSyncAt == null) return true;
+  return lastChangeAt.isAfter(lastSyncAt);
+}
+
 /// true bila kegagalan ini adalah kegagalan DNS/host lookup (v1.2.6).
 ///
 /// Tanda-tandanya: teks "Failed host lookup" / "No address associated
@@ -619,6 +629,18 @@ class SupabaseSync {
       lastErrorAt: errAtRaw == null ? null : DateTime.tryParse(errAtRaw),
       lastErrorDetail: prefs.getString(kSyncLastErrorDetailKey),
     );
+  }
+
+  /// Ada perubahan lokal belum tersinkron? (v1.6.1 banner Beranda)
+  Future<bool> hasPendingChanges() async {
+    try {
+      final change = await AppDb.instance.latestChangeAt();
+      final status = await lastStatus();
+      return shouldShowSyncBanner(
+          lastChangeAt: change, lastSyncAt: status.lastSyncAt);
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Simpan status terakhir (v1.2.6 — perbaikan "Terakhir sinkron"

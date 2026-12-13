@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../core/logo.dart';
 import '../core/theme.dart';
 import '../data/local_notifications.dart';
+import '../data/supabase_sync.dart';
 import '../models/models.dart';
 import '../providers/app_state.dart';
 import '../widgets/common.dart';
@@ -111,7 +112,7 @@ class _AppDrawer extends StatelessWidget {
               const SizedBox(width: 10),
               const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('DaFin', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                const Text('v1.6.0 • SQLite lokal + Supabase', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                const Text('v1.6.1 • SQLite lokal + Supabase', style: TextStyle(color: Colors.white70, fontSize: 11)),
               ])),
             ]),
             const SizedBox(height: 12),
@@ -307,6 +308,9 @@ class _DashboardTabState extends State<DashboardTab> {
                 ? 'Belum ada data grafik'
                 : '${chartData.first.label}–${chartData.last.label} ${now.year} • dihitung dari transaksi yang tercatat';
             return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 112), children: [
+              // v1.6.1: banner pengingat sinkronisasi — hanya bila ada
+              // perubahan data lokal yang belum tersinkron.
+              const _SyncReminderBanner(),
               // v1.3.6: spanduk PERSISTEN bila ada versi baru (opsional).
               // Bila blokir wajib, Beranda sudah diganti halaman Wajib
               // Update oleh HomeScreen — spanduk ini hanya untuk update
@@ -429,7 +433,7 @@ class _DashboardTabState extends State<DashboardTab> {
               ...latest.map((t) => TxTile(t)),
               if (latest.isEmpty) const EmptyState(icon: Icons.receipt_long_outlined, title: 'Belum ada transaksi', subtitle: 'Tambah transaksi pertama lewat tombol + di menu Transaksi.'),
               const SizedBox(height: 8),
-              const Center(child: Text('DaFin v1.6.0 • SQLite lokal + Supabase', style: TextStyle(fontSize: 12, color: AppColors.muted))),
+              const Center(child: Text('DaFin v1.6.1 • SQLite lokal + Supabase', style: TextStyle(fontSize: 12, color: AppColors.muted))),
             ]);
           },
         ),
@@ -476,3 +480,77 @@ class _DashboardTabState extends State<DashboardTab> {
   }
 }
 
+
+/// Banner pengingat sinkronisasi (v1.6.1): tampil hanya bila ada
+/// perubahan lokal belum tersinkron, hilang setelah sinkron berhasil.
+class _SyncReminderBanner extends StatefulWidget {
+  const _SyncReminderBanner();
+  @override
+  State<_SyncReminderBanner> createState() => _SyncReminderBannerState();
+}
+
+class _SyncReminderBannerState extends State<_SyncReminderBanner> {
+  late Future<bool> _pending;
+  bool _syncing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _pending = SupabaseSync().hasPendingChanges();
+  }
+
+  Future<void> _sync() async {
+    if (_syncing) return;
+    setState(() => _syncing = true);
+    final result =
+        await SupabaseSync(userId: context.read<AppState>().user?.id)
+            .syncNow();
+    if (!mounted) return;
+    setState(() {
+      _syncing = false;
+      _pending = SupabaseSync().hasPendingChanges();
+    });
+    showSnack(
+      context,
+      result.isSuccess
+          ? 'Sinkronisasi berhasil — Terkirim: ${result.pushed} • Diterima: ${result.pulled}.'
+          : result.message,
+      error: result.isError,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _pending,
+      builder: (context, snap) {
+        if (snap.data != true) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Material(
+            color: const Color(0xFFFFF3D6),
+            borderRadius: BorderRadius.circular(14),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+              child: Row(children: [
+                const Icon(Icons.sync_problem, color: Color(0xFF8A6D1F)),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: Text(
+                    'Ada pembaruan data yang belum tersinkron.',
+                    style: TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF5C4A12)),
+                  ),
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+                  onPressed: _syncing ? null : _sync,
+                  child: Text(_syncing ? 'Menyinkronkan…' : 'Sinkronkan Sekarang'),
+                ),
+              ]),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

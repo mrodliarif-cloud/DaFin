@@ -1588,3 +1588,12 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
   (layar kunci PIN/sidik jari, login, atau home), branding bawah
   "MRA Digital Solution".
 - Test widget test/yafi_v160_welcome_test.dart.
+
+## v1.6.1+35 — Banner pengingat sinkronisasi (2026-12-13)
+- Beranda menampilkan banner "Ada pembaruan data yang belum tersinkron"
+  + tombol Sinkronkan Sekarang hanya bila ada perubahan lokal (audit
+  terakhir) sesudah sinkronisasi berhasil terakhir; hilang setelah
+  sinkron berhasil, tidak tampil bila tidak ada perubahan tertunda.
+- Logika murni shouldShowSyncBanner + test yafi_v161_sync_banner_test.
+- Welcome v1.6.0 terbit: Release DaFin v1.6.0, APK 65.790.148 byte,
+  tombol welcome "Bismillah".

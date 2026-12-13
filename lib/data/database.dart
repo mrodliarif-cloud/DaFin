@@ -504,6 +504,15 @@ class AppDb {
     });
   }
 
+  /// Waktu perubahan data lokal terakhir (v1.6.1, banner sinkronisasi):
+  /// audit_logs mencatat transaksi/master/pengguna/dsb. null bila belum ada.
+  Future<DateTime?> latestChangeAt() async {
+    final d = await db;
+    final r = await d.rawQuery('SELECT MAX(created_at) AS t FROM audit_logs');
+    final v = r.first['t'] as String?;
+    return v == null ? null : DateTime.tryParse(v);
+  }
+
   Future<void> notify(String title, String body, {String userId = '', String? txId}) async {
     final d = await db;
     await d.insert('notifications', {
