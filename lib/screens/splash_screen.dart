@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/logo.dart';
-import '../core/theme.dart';
 import '../data/database.dart';
 import '../data/local_notifications.dart';
 import '../data/pin_store.dart';
@@ -52,6 +51,9 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  String? _route;
+  bool _mandatory = false;
+
   @override
   void initState() {
     super.initState();
@@ -83,49 +85,180 @@ class _SplashScreenState extends State<SplashScreen> {
         // Pencatatan dalam aplikasi gagal — notifikasi sistem sudah tampil.
       }
     }));
-    await Future.delayed(const Duration(milliseconds: 1400));
-    if (!mounted) return;
     final route = await resolveStartRoute(
       loggedIn: app.loggedIn,
       sessionUserId: app.user?.id,
     );
     if (!mounted) return;
-    // v1.3.6: bila cek versi (yang berjalan fire-and-forget di atas)
-    // SUDAH selesai dan hasilnya blokir wajib → langsung ke halaman
-    // Wajib Update. Bila cek belum selesai saat ini, penjaga di
-    // HomeScreen yang menangkapnya begitu hasil cek masuk.
-    if (app.updateMandatory) {
-      Navigator.pushReplacementNamed(context, '/app-update',
-          arguments: true);
+    // v1.6.0: welcome menunggu ketukan tombol Bismillahirrohmanirrohim;
+    // rute tujuan (layar kunci/login/home) ditentukan seperti sebelumnya.
+    setState(() {
+      _route = route;
+      _mandatory = app.updateMandatory;
+    });
+  }
+
+  void _enter() {
+    if (_route == null) return;
+    if (_mandatory) {
+      Navigator.pushReplacementNamed(context, '/app-update', arguments: true);
       return;
     }
-    Navigator.pushReplacementNamed(context, route);
+    Navigator.pushReplacementNamed(context, _route!);
   }
 
   @override
+  Widget build(BuildContext context) =>
+      WelcomeView(onEnter: _route == null ? null : _enter);
+}
+
+class WelcomeView extends StatelessWidget {
+  final VoidCallback? onEnter;
+  const WelcomeView({super.key, required this.onEnter});
+
+  @override
   Widget build(BuildContext context) {
+    const gold = Color(0xFFC9A227);
+    const goldLight = Color(0xFFE8CF8A);
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter, end: Alignment.bottomCenter,
-            colors: [Color(0xFFEAF2FB), Colors.white, Color(0xFFDCE8F8)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF0A1F5C), Color(0xFF123A8F), Color(0xFF8A6D1F), Color(0xFFD9B45B)],
+            stops: [0.0, 0.45, 0.82, 1.0],
           ),
         ),
-        child: Center(
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const YayasanLogo(size: 120),
-            const SizedBox(height: 18),
-            const Text('DaFin', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.navy)),
-            const SizedBox(height: 6),
-            const Text('Sistem Informasi Manajemen Keuangan\nYayasan Darul Fiqhi Abadi', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: AppColors.muted)),
-            const SizedBox(height: 60),
-            const SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.primary)),
-            const SizedBox(height: 12),
-            const Text('Memuat aplikasi...', style: TextStyle(color: AppColors.muted)),
-          ]),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 28),
+            child: Column(
+              children: [
+                const Spacer(flex: 2),
+                Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: goldLight, width: 2),
+                  ),
+                  child: const YayasanLogo(size: 104),
+                ),
+                const SizedBox(height: 26),
+                const Text(
+                  'Selamat datang di DaFin',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: Colors.white, height: 1.15),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'titi, toto, tatak, tutuk.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16, fontStyle: FontStyle.italic, color: goldLight, letterSpacing: 0.4),
+                ),
+                const Spacer(flex: 1),
+                const SizedBox(
+                  height: 150,
+                  width: double.infinity,
+                  child: CustomPaint(painter: _RisingChartPainter()),
+                ),
+                const Spacer(flex: 1),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton(
+                    onPressed: onEnter,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF0A1F5C),
+                      disabledBackgroundColor: Colors.white70,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                      elevation: 0,
+                    ),
+                    child: onEnter == null
+                        ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3, color: gold))
+                        : const Text('Bismillahirrohmanirrohim', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                const Text(
+                  'MRA Digital Solution',
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF3A2E08), letterSpacing: 1.2),
+                ),
+                const SizedBox(height: 18),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
+}
+
+/// Ilustrasi grafik naik emas-navy (dekorasi welcome, bukan data).
+class _RisingChartPainter extends CustomPainter {
+  const _RisingChartPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    // Batang grafik.
+    final bars = [0.28, 0.42, 0.36, 0.58, 0.74, 0.96];
+    final barW = w * 0.085;
+    for (var i = 0; i < bars.length; i++) {
+      final x = w * 0.10 + i * w * 0.145;
+      final bh = h * bars[i];
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(x, h - bh, barW, bh),
+        const Radius.circular(6),
+      );
+      canvas.drawRRect(
+        rect,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.bottomCenter,
+            end: Alignment.topCenter,
+            colors: [Color(0xFF8A6D1F), Color(0xFFE8CF8A)],
+          ).createShader(rect.outerRect),
+      );
+    }
+    // Garis tren naik + titik + panah.
+    final pts = <Offset>[
+      Offset(w * 0.06, h * 0.82),
+      Offset(w * 0.24, h * 0.66),
+      Offset(w * 0.40, h * 0.72),
+      Offset(w * 0.58, h * 0.46),
+      Offset(w * 0.76, h * 0.30),
+      Offset(w * 0.94, h * 0.08),
+    ];
+    final line = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (var i = 1; i < pts.length; i++) {
+      final prev = pts[i - 1], cur = pts[i];
+      final mid = Offset((prev.dx + cur.dx) / 2, (prev.dy + cur.dy) / 2);
+      line.quadraticBezierTo(prev.dx, prev.dy, mid.dx, mid.dy);
+    }
+    line.lineTo(pts.last.dx, pts.last.dy);
+    canvas.drawPath(
+      line,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.5
+        ..strokeCap = StrokeCap.round,
+    );
+    for (final p in pts) {
+      canvas.drawCircle(p, 4.5, Paint()..color = const Color(0xFFE8CF8A));
+      canvas.drawCircle(p, 4.5, Paint()..color = Colors.white..style = PaintingStyle.stroke..strokeWidth = 1.6);
+    }
+    final tip = pts.last;
+    final arrow = Path()
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo(tip.dx - 16, tip.dy + 2)
+      ..lineTo(tip.dx - 3, tip.dy + 14)
+      ..close();
+    canvas.drawPath(arrow, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

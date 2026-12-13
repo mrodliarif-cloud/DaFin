@@ -1,6 +1,12 @@
-# IMPLEMENTATION_STATUS — DaFin v1.5.0+32 (dulu: YaFi)
+# IMPLEMENTATION_STATUS — DaFin v1.5.1+33 (dulu: YaFi)
 
 Status per 2026-12-13.
+
+## v1.5.1+33 — Logo yayasan kembali + alamat update repo baru (TER-PUSH, Release BELUM terbit per 19:02 WIB)
+- Penyebab logo berubah di v1.5.0: workflow repo baru kehilangan langkah decode `android/yayasan_logo.b64` dari workflow repo lama, dan ikon adaptif vector ikut ter-push. Perbaikan tanpa ubah workflow: `android/app/build.gradle.kts` men-decode base64 logo yayasan (sudah ada di repo) ke `ic_launcher.png`/`ic_launcher_round.png` tiap mipmap saat konfigurasi Gradle dan menghapus `mipmap-anydpi-v26`. Logo dalam aplikasi memang sudah tertanam base64 di `lib/data/logo_asset.dart`.
+- Alamat update diganti `takterbatas/yayasan-finance-android` → `mrodliarif-cloud/DaFin` (kode + test v1.3.9/v1.4.1). Catatan: repo baru privat, unduhan Release tanpa login tetap tidak bisa; perlu repo publik/repo rilis publik agar update dalam aplikasi benar-benar jalan.
+- Bump 1.5.1+33 (pubspec, kAppVersion, string tampilan). Push commit `818dafe4` ke mrodliarif-cloud/DaFin main.
+- Pantauan ±11 menit: Release v1.5.1 belum terbit (404), hanya v1.5.0 yang ada. Log Actions repo privat tidak terbaca konektor; perlu log/screenshot Actions dari user untuk tahu build gagal di langkah apa atau masih berjalan.
 
 ## 🆕 v1.5.0+32 — Impor transaksi dari Excel (diminta user 2026-12-13; LOKAL, build menunggu tempat build baru)
 
@@ -1531,3 +1537,54 @@ Dribbble dashboard/statistic, Ryan Sael overview, dark/light statistics):
 - 2026-12-13 17:07 WIB: user membuat repo https://github.com/mrodliarif-cloud/DaFin. Akun mrodliarif-cloud terhubung (get_me OK), tetapi repo DaFin mengembalikan 404 pada list_commits/get_file_contents/search — repo belum dipilih di instalasi aplikasi Muse untuk akun itu. Push snapshot v1.5.0+32 belum jalan; menunggu user memilih repo DaFin di Pengaturan → Connectors → GitHub (akun mrodliarif-cloud). Workflow siap di ~/workspace/your_files/dafin-build-apk.yml untuk upload sekali ke .github/workflows/build-apk.yml sesudah push.
 
 - 2026-12-13 17:09 WIB: push v1.5.0 ke github.com/mrodliarif-cloud/DaFin dicoba lagi sesudah user menyatakan repo dipilih; API masih 404 Not Found pada GET repos/mrodliarif-cloud/DaFin, push gagal sebelum commit. Repo belum terbukti terpilih di instalasi Muse akun mrodliarif-cloud.
+
+- 2026-12-13 17:12 WIB: push DaFin v1.5.0+32 ke
+  https://github.com/mrodliarif-cloud/DaFin BERHASIL. Repo terbaca sesudah
+  user memilihnya lewat kartu instalasi Muse (get_me mrodliarif-cloud OK,
+  repo privat kosong terkonfirmasi 409 "Git Repository is empty").
+  Snapshot 127 file teks (1,8 MB) ter-push ke branch main, commit
+  08d91885aeba37776bb6ba129e652d233cdae362, di atas Initial commit bawaan
+  GitHub 4c7c328b. Terverifikasi: pubspec.yaml di repo version 1.5.0+32.
+  Dikecualikan dari snapshot (biner): PNG/WebP logo & ikon launcher,
+  2 PDF contoh samples/, file .orig, dan .github/workflows/build-apk.yml
+  (konektor tidak bisa menulis folder workflow). Logo dibuat ulang di
+  runner sesuai logo_asset.dart.
+  LANGKAH USER BERIKUTNYA: upload ~/workspace/your_files/dafin-build-apk.yml
+  sekali ke .github/workflows/build-apk.yml di repo itu; sesudah itu
+  Actions build APK + Release DaFin-v1.5.0.apk jalan otomatis.
+  Actions belum jalan karena workflow belum ada di repo.
+
+- 2026-12-13 17:51 WIB: workflow .github/workflows/build-apk.yml terverifikasi
+  ada di repo (commit 4d33fa2c "Create build-apk.yml", isi identik
+  ~/workspace/your_files/dafin-build-apk.yml). Actions run #1 gagal di
+  flutter test: 374 passed, 1 failed. Penyebab: test proyek lokal 374/374
+  hijau (Flutter 3.35.7 lokal); test ke-375 adalah test counter bawaan
+  Flutter yang dibuat langkah CI `flutter create --platforms=android .`
+  karena test/widget_test.dart belum ada di repo. Perbaikan: tambah
+  test/widget_test.dart milik proyek (commit 72df652b), tanpa bump versi.
+  Build berikutnya HIJAU: Release v1.5.0 terbit 17:51 WIB berisi
+  DaFin-v1.5.0.apk 65.217.928 byte,
+  https://github.com/mrodliarif-cloud/DaFin/releases/download/v1.5.0/DaFin-v1.5.0.apk
+  Belum teruji install di HP. Alamat update dalam aplikasi masih menunjuk
+  repo lama, perlu diganti ke repo baru pada versi berikutnya.
+
+- 2026-12-13 19:17 WIB: DaFin v1.5.1+33 build HIJAU, Release terbit.
+  Perbaikan logo (decode yayasan_logo.b64 di Gradle) awalnya gagal:
+  build.gradle.kts:14 Unresolved reference: util pada
+  java.util.Base64.getDecoder(). Diperbaiki dengan import java.util.Base64
+  + Base64.getDecoder(), commit 626ffe788b7d. Release v1.5.1 terbit
+  19:17 WIB berisi DaFin-v1.5.1.apk 65.773.768 byte,
+  https://github.com/mrodliarif-cloud/DaFin/releases/download/v1.5.1/DaFin-v1.5.1.apk
+  Alamat update dalam aplikasi sudah diganti ke mrodliarif-cloud/DaFin,
+  tetapi repo privat: unduhan Release tanpa login tetap tidak bisa, update
+  dalam aplikasi baru jalan bila repo publik / ada repo rilis publik.
+  Belum teruji install di HP (logo launcher perlu dicek user).
+
+## v1.6.0+34 — Welcome redesign (2026-12-13)
+- Splash menjadi welcome premium navy-emas ala referensi Finvera: logo
+  yayasan, "Selamat datang di DaFin", motto "titi, toto, tatak, tutuk.",
+  ilustrasi grafik naik emas-navy (dekorasi), tombol
+  "Bismillahirrohmanirrohim" masuk ke rute yang sama seperti sebelumnya
+  (layar kunci PIN/sidik jari, login, atau home), branding bawah
+  "MRA Digital Solution".
+- Test widget test/yafi_v160_welcome_test.dart.
