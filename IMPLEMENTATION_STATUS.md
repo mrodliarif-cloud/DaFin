@@ -7,7 +7,7 @@ Status per 2026-12-14.
 - Dipulihkan persis dari commit v1.7.2 (e314b88): theme navy lama, AppBar biasa semua halaman (WaveAppBar/WaveHeader dihapus), Beranda foto+sapaan Assalamualaikum, card Total Saldo terpisah, card Pemasukan/Pengeluaran terpisah, Welcome navy-emas v1.6.0, navigasi dan tombol tambah seperti v1.7.2, warna PDF/common seperti v1.7.2.
 - Fungsi dan perbaikan non-desain dipertahankan (banner sinkronisasi v1.7.2, sesi logout v1.7.1, Impor Excel, data nyata, PIN/login). Hanya nomor versi naik 1.8.2+41 supaya bisa install menimpa v1.8.1.
 - Test test/yafi_v181_navy_emas_test.dart diganti test/yafi_v182_desain_v172_test.dart.
-- Repo mrodliarif-cloud/DaFin masih privat: install manual sekali, auto update belum jalan.
+- Release v1.8.2 terbit 2026-12-14 02:45 WIB, APK DaFin-v1.8.2.apk 65.790.260 byte: https://github.com/mrodliarif-cloud/DaFin/releases/download/v1.8.2/DaFin-v1.8.2.apk Build CI hijau sampai Release terbit (termasuk test v1.8.2). Repo mrodliarif-cloud/DaFin masih privat: install manual sekali, auto update belum jalan. Belum teruji di HP user.
 
 ## v1.8.1+40 — Tata letak v1.8.0 dipertahankan, warna kembali navy-emas
 - Keputusan user 2026-12-14: "coba tetapkan begini tapi warnanya kembalikan kesebelumnya". Tata letak v1.8.0 tetap: header semua halaman bergradasi bergelombang bertepi emas (WaveAppBar/WaveHeader), Beranda satu card Saldo + Pemasukan/Pengeluaran, tombol tambah emas tengah, banner sinkronisasi, fungsi/PIN/login/data nyata tidak berubah.
