@@ -64,6 +64,10 @@ void main() {
     }
     final home = File('lib/screens/home_screen.dart').readAsStringSync();
     expect(home.contains('WaveHeader'), isTrue);
+    // Full-bleed: header Beranda tanpa margin card dan tanpa celah atas.
+    expect(home.contains('EdgeInsets.fromLTRB(16, 12, 16, 0)'), isFalse);
+    expect(home.contains('top: false'), isTrue);
+    expect(home.contains('MediaQuery.of(context).padding.top + 16'), isTrue);
     expect(home.contains('backgroundColor: AppColors.gold'), isTrue);
   });
 }

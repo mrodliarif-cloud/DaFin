@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Design token DaFin v1.8.1 — tata letak v1.8.0 dipertahankan
 /// (header bergradasi bergelombang bertepi emas, Beranda satu card),
@@ -150,6 +151,12 @@ class WaveAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.transparent,
       foregroundColor: Colors.white,
       elevation: 0,
+      // Gradasi menyatu sampai status bar: transparan, ikon terang.
+      systemOverlayStyle: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
       shape: const _WaveShape(),
       flexibleSpace: Container(
         decoration: const BoxDecoration(

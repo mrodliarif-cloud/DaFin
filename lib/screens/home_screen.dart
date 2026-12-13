@@ -253,6 +253,7 @@ class _DashboardTabState extends State<DashboardTab> {
     final user = app.user!;
     return Scaffold(
       body: SafeArea(
+        top: false,
         bottom: false,
         child: RefreshIndicator(
           onRefresh: _refresh,
@@ -310,21 +311,13 @@ class _DashboardTabState extends State<DashboardTab> {
               return ListView(
                   padding: const EdgeInsets.fromLTRB(0, 0, 0, 112),
                   children: [
-                    // Header varian C: sapaan + Total Saldo menyatu di
-                    // ungu gradasi bergelombang bertepi emas.
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: AppColors.border),
-                          boxShadow: [BoxShadow(color: AppColors.navyDeep.withOpacity(.10), blurRadius: 18, offset: const Offset(0, 8))],
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(24),
-                          child: Column(children: [
+                    // Header full-bleed: sapaan + Total Saldo menyatu di
+                    // navy gradasi bergelombang bertepi emas sampai tepi
+                    // kiri-kanan-atas layar, tanpa margin/celah terang
+                    // (keluhan user 2026-12-14).
                     WaveHeader(
+                      padding: EdgeInsets.fromLTRB(
+                          20, MediaQuery.of(context).padding.top + 16, 20, 34),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -407,9 +400,11 @@ class _DashboardTabState extends State<DashboardTab> {
                     ),
                           ]),
                     ),
-                    // Pemasukan & Pengeluaran: satu card dengan Saldo,
-                    // berdampingan dipisah garis tipis (usulan user).
-                    Padding(
+                    // Pemasukan & Pengeluaran: satu blok dengan Saldo,
+                    // menempel full-bleed di bawah gelombang, berdampingan
+                    // dipisah garis tipis (usulan user).
+                    Container(
+                      color: Colors.white,
                       padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
                       child: Row(children: [
                         Expanded(child: _sumSection(context, 'Pemasukan', monthRow.income, AppColors.teal, Icons.arrow_downward, true)),
@@ -417,10 +412,6 @@ class _DashboardTabState extends State<DashboardTab> {
                         const SizedBox(width: 16),
                         Expanded(child: _sumSection(context, 'Pengeluaran', monthRow.expense, AppColors.error, Icons.arrow_upward, false)),
                       ]),
-                    ),
-                          ]),
-                        ),
-                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
